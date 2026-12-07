@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import PaketCard from '../../components/PaketCard.astro';
+import Icons from '../../components/Icons.astro';
+import { PAKET_LIST } from '../../data/paket';
+import { buildWaLink } from '../../data/site';
+
+const categories = ['Semua', 'Perusahaan', 'Pelajar', 'Keluarga'] as const;
+const waCustom = buildWaLink('Halo Outbound Pujon, saya ingin konsultasi paket custom sesuai jumlah peserta.');
+---
+
+<BaseLayout
+  title="Paket Outbound Pujon — Harga & Pilihan Program Lengkap"
+  description="Daftar paket outbound Pujon Malang untuk perusahaan, pelajar, dan keluarga. Bandingkan durasi, kapasitas, fasilitas, dan harga mulai Rp125rb/pax."
+>
+  <PageHeader
+    eyebrow="Katalog Program"
+    title="Paket Outbound Pujon"
+    subtitle="Pilih paket sesuai kebutuhan rombongan Anda. Klik tombol Detail pada kartu untuk melihat rundown lengkap, fasilitas, dan tabel harga."
+    breadcrumbs={[{ label: 'Beranda', href: '/' }, { label: 'Paket' }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-toolbar">
+        <div class="filter-bar" role="tablist" aria-label="Filter kategori paket outbound">
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              class:list={['filter-btn', { 'is-active': idx === 0 }]}
+              data-filter={cat}
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+        <span class="filter-count" id="paketCountBadge">Menampilkan {PAKET_LIST.length} paket</span>
+      </div>
+
+      <div class="grid-3" id="paketGrid">
+        {PAKET_LIST.map((paket) => (
+          <PaketCard paket={paket} />
+        ))}
+      </div>
+
+      <div class="detail-box mt-4" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem;">
+        <div>
+          <strong style="color: var(--pine-dark); display: block; margin-bottom: 0.25rem;">
+            Catatan Penyesuaian Harga &amp; Program
+          </strong>
+          <p class="card-text">
+            Harga dapat menyesuaikan jumlah peserta, pilihan menu makan, maupun tambahan aktivitas wisata (petik apel, edukasi susu, atau sewa villa).
+          </p>
+        </div>
+
+        <a href={waCustom} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <Icons name="whatsapp" size={18} />
+          <span>Minta Penawaran Custom</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
+  const cards = document.querySelectorAll('#paketGrid [data-segment]');
+  const countBadge = document.getElementById('paketCountBadge');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-filter');
+
+      filterBtns.forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const segment = card.getAttribute('data-segment');
+        const show = selected === 'Semua' || segment === selected;
+        (card as HTMLElement).style.display = show ? '' : 'none';
+        if (show) visibleCount += 1;
+      });
+
+      if (countBadge) {
+        countBadge.textContent = `Menampilkan ${visibleCount} paket`;
+      }
+    });
+  });
+</script>

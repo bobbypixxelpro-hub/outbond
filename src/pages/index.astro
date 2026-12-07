@@ -1,0 +1,356 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icons from '../components/Icons.astro';
+import PaketCard from '../components/PaketCard.astro';
+import GaleriGrid from '../components/GaleriGrid.astro';
+import { SITE, HERO_TRUST, KEUNGGULAN, TESTIMONI, FAQS, buildWaLink } from '../data/site';
+import { PAKET_LIST } from '../data/paket';
+import { GALERI_ALBUMS } from '../data/galeri';
+import { BLOG_ARTICLES } from '../data/blog';
+
+const featuredPaket = PAKET_LIST.filter((p) => p.featured);
+const previewPhotos = GALERI_ALBUMS.slice(0, 6).map((album) => ({
+  src: album.coverImage,
+  alt: album.coverAlt,
+  caption: album.title,
+}));
+const recentArticles = BLOG_ARTICLES.slice(0, 3);
+const waHero = buildWaLink('Halo, saya mau tanya paket outbound di Pujon.');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  name: SITE.name,
+  description: SITE.description,
+  url: SITE.domain,
+  telephone: SITE.phoneDisplay,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Jl. Brigjen Abd Manan Wijaya No. 88, Pujon Kidul',
+    addressLocality: 'Pujon, Malang',
+    addressRegion: 'Jawa Timur',
+    postalCode: '65391',
+    addressCountry: 'ID',
+  },
+};
+---
+
+<BaseLayout
+  title="Outbound Pujon — Team Building, Gathering & Wisata Edukasi di Malang"
+  description="Paket outbound Pujon Malang terlengkap untuk perusahaan, sekolah, dan keluarga. Lokasi sejuk hutan pinus, fasilitator berpengalaman, harga transparan."
+  jsonLd={jsonLd}
+>
+  <!-- HERO SECTION: Gambar di sebelah KIRI (desktop) & proporsional di mobile -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-media">
+          <div class="hero-frame">
+            <img
+              src="/images/hero/hero-outbound-pujon.jpg"
+              alt="Kegiatan outbound team building seru di hutan pinus Pujon, Malang"
+              loading="eager"
+              fetchpriority="high"
+            />
+            <span class="hero-note-card">18–22°C · Udara Pegunungan</span>
+            <span class="hero-badge-float">
+              <Icons name="pine" size={16} />
+              <span>Hutan Pinus Pujon · 1.100 mdpl</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-content">
+          <span class="eyebrow-pill">
+            <Icons name="map-pin" size={14} />
+            <span>Pujon, Kabupaten Malang</span>
+          </span>
+
+          <h1 class="hero-title">
+            Outbound Seru di <span class="hero-title-accent">Dataran Tinggi</span> Pujon
+          </h1>
+
+          <p class="hero-desc">
+            Bangun kekompakan tim perusahaan, karakter pelajar, dan hangatnya kebersamaan keluarga di tengah hutan pinus yang sejuk, asri, dan jauh dari bising kota.
+          </p>
+
+          <div class="hero-actions">
+            <a href="/paket" class="btn btn-primary">
+              <span>Lihat Paket</span>
+              <Icons name="arrow-right" size={18} class="icon-arrow-slide" />
+            </a>
+            <a href={waHero} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+              <Icons name="whatsapp" size={18} />
+              <span>Chat WhatsApp</span>
+            </a>
+          </div>
+
+          <div class="hero-trust" aria-label="Ringkasan kepercayaan pelanggan">
+            {HERO_TRUST.map((item) => (
+              <div class="hero-trust-item">
+                <span class="hero-trust-val">{item.value}</span>
+                <span class="hero-trust-label">{item.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TENTANG SINGKAT -->
+  <section class="section">
+    <div class="container">
+      <div class="grid-2" style="align-items: center;" data-reveal>
+        <div>
+          <span class="eyebrow">Tentang Outbound Pujon</span>
+          <h2 class="section-title">Suasana Hijau Pinus &amp; Sawah yang Bikin Acara Lebih Hidup</h2>
+          <p class="section-lead mb-3">
+            Berada di kawasan dataran tinggi Pujon yang tenang, kami menghadirkan program outbound yang dikemas humanis, aman, dan penuh makna — mulai dari fun games santai, team building perusahaan, LDKS pelajar, hingga camping malam di bawah pohon pinus.
+          </p>
+          <a href="/tentang" class="btn btn-outline">
+            <span>Selengkapnya Tentang Kami</span>
+            <Icons name="arrow-right" size={17} class="icon-arrow-slide" />
+          </a>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-frame" style="aspect-ratio: 4/3;">
+            <img
+              src="/images/blog/wisata-pujon.jpg"
+              alt="Panorama perbukitan, sawah terasering, dan hutan pinus Pujon Malang"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEUNGGULAN -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header center" data-reveal>
+        <span class="eyebrow">Mengapa Memilih Kami</span>
+        <h2 class="section-title">Dirancang Nyaman dari Rapat Persiapan hingga Pulang</h2>
+        <p class="section-lead">
+          Setiap kegiatan ditangani satu pintu agar panitia perusahaan, guru sekolah, maupun koordinator keluarga tidak perlu repot mengurus teknis lapangan.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        {KEUNGGULAN.map((item, idx) => (
+          <div class="feature-card" data-reveal>
+            <div class="feature-card-top">
+              <div class="feature-icon">
+                <Icons name={item.icon as any} size={22} />
+              </div>
+              <span class="feature-num">0{idx + 1}</span>
+            </div>
+            <h3 style="font-size: 1.12rem;">{item.title}</h3>
+            <p class="card-text">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- PAKET UNGGULAN -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">Katalog Populer</span>
+        <h2 class="section-title">Pilihan Paket Outbound Pujon</h2>
+        <p class="section-lead">
+          Harga transparan per peserta dengan rincian fasilitas jelas. Klik detail paket untuk melihat rundown, kalkulator estimasi peserta, dan penawaran cepat.
+        </p>
+      </div>
+
+      <div class="grid-2" style="gap: 1.75rem;" data-reveal>
+        {featuredPaket.map((paket) => (
+          <PaketCard paket={paket} />
+        ))}
+      </div>
+
+      <div class="text-center mt-4">
+        <a href="/paket" class="btn btn-primary">
+          <span>Lihat Semua 6 Paket Outbound</span>
+          <Icons name="arrow-right" size={18} class="icon-arrow-slide" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERI SINGKAT -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">Dokumentasi Kegiatan</span>
+        <h2 class="section-title">Momen Seru Bersama Rombongan di Pujon</h2>
+        <p class="section-lead">
+          Klik foto di bawah untuk memperbesar dokumentasi, atau buka halaman galeri untuk melihat album lengkap tiap instansi.
+        </p>
+      </div>
+
+      <div data-reveal>
+        <GaleriGrid photos={previewPhotos} id="homeGaleriLightbox" />
+      </div>
+
+      <div class="text-center mt-4">
+        <a href="/galeri" class="btn btn-outline">
+          <span>Lihat Semua Galeri Kegiatan</span>
+          <Icons name="arrow-right" size={18} class="icon-arrow-slide" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARTIKEL & TIPS TERBARU -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header" data-reveal>
+        <span class="eyebrow">Blog &amp; Panduan</span>
+        <h2 class="section-title">Tips Outbound &amp; Rekomendasi Wisata Pujon</h2>
+        <p class="section-lead">
+          Panduan praktis untuk HR, panitia sekolah, dan keluarga dalam mempersiapkan kegiatan di dataran tinggi Pujon.
+        </p>
+      </div>
+
+      <div class="grid-3" data-reveal>
+        {recentArticles.map((article) => (
+          <article class="card">
+            <a href={`/blog/${article.slug}`} class="card-media" aria-label={`Baca artikel ${article.title}`}>
+              <img src={article.image} alt={article.imageAlt} loading="lazy" decoding="async" />
+              <span class="card-badge">{article.category}</span>
+            </a>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span>{article.publishedAt}</span>
+                <span>·</span>
+                <span>{article.readTime}</span>
+              </div>
+              <h3 class="card-title" style="font-size: 1.1rem;">
+                <a href={`/blog/${article.slug}`}>{article.title}</a>
+              </h3>
+              <p class="card-text">{article.excerpt}</p>
+              <div class="mt-1" style="margin-top: auto;">
+                <a href={`/blog/${article.slug}`} class="blog-read-link">
+                  <span>Baca Artikel</span>
+                  <Icons name="arrow-right" size={15} />
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="text-center mt-4">
+        <a href="/blog" class="btn btn-outline">
+          <span>Lihat Semua Artikel</span>
+          <Icons name="arrow-right" size={17} class="icon-arrow-slide" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONI (Kontras Pine Deep yang hangat, tidak monoton) -->
+  <section class="section section-pine">
+    <div class="container">
+      <div class="section-header center" data-reveal>
+        <span class="eyebrow">Kata Mereka</span>
+        <h2 class="section-title">Dipercaya Perusahaan, Sekolah &amp; Komunitas</h2>
+      </div>
+
+      <div class="grid-3" data-reveal>
+        {TESTIMONI.map((item) => (
+          <article class="testimonial-card">
+            <div class="testimonial-tag" aria-label="Rating 5 dari 5">
+              <span>★★★★★</span>
+              <span>· {item.packageName}</span>
+            </div>
+            <p class="testimonial-quote">
+              “{item.quote}”
+            </p>
+            <div class="testimonial-author">
+              <strong>{item.author}</strong>
+              <span>{item.role}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SINGKAT -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header center" data-reveal>
+        <span class="eyebrow">Pertanyaan Umum</span>
+        <h2 class="section-title">Hal yang Sering Ditanyakan Sebelum Booking</h2>
+      </div>
+
+      <div class="faq-list" id="homeFaqList" data-reveal>
+        {FAQS.map((faq, idx) => (
+          <div class:list={['faq-item', { 'is-open': idx === 0 }]}>
+            <button
+              type="button"
+              class="faq-trigger"
+              aria-expanded={idx === 0 ? 'true' : 'false'}
+            >
+              <span>{faq.q}</span>
+              <span class="faq-chevron">
+                <Icons name="chevron-down" size={18} />
+              </span>
+            </button>
+            <div class="faq-panel">
+              <p>{faq.a}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA PENUTUP -->
+  <section class="section" style="padding-top: 1rem;">
+    <div class="container">
+      <div class="cta-banner" data-reveal>
+        <div>
+          <h2>Siap Outbound di Pujon Bersama Tim Anda?</h2>
+          <p>
+            Konsultasikan tanggal, jumlah peserta, dan kebutuhan program secara gratis. Tim kami siap mengirimkan rincian penawaran &amp; contoh rundown via WhatsApp.
+          </p>
+        </div>
+
+        <div class="cta-banner-actions">
+          <a href={waHero} target="_blank" rel="noopener noreferrer" class="btn btn-wa-bright">
+            <Icons name="whatsapp" size={19} />
+            <span>Chat WhatsApp Sekarang</span>
+          </a>
+          <a href="/kontak" class="btn btn-light">
+            <span>Isi Form Penawaran</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const faqItems = document.querySelectorAll('#homeFaqList .faq-item');
+  faqItems.forEach((item) => {
+    const trigger = item.querySelector('.faq-trigger');
+    trigger?.addEventListener('click', () => {
+      const wasOpen = item.classList.contains('is-open');
+      faqItems.forEach((other) => {
+        other.classList.remove('is-open');
+        other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>

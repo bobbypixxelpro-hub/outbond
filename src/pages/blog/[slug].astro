@@ -1,0 +1,310 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import PaketCard from '../../components/PaketCard.astro';
+import Icons from '../../components/Icons.astro';
+import { BLOG_ARTICLES } from '../../data/blog';
+import { getPaketBySlug } from '../../data/paket';
+import { SITE, FAQS, buildWaLink } from '../../data/site';
+
+export function getStaticPaths() {
+  return BLOG_ARTICLES.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const relatedPaket = getPaketBySlug(article.relatedPackageSlug);
+const relatedArticles = BLOG_ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 2);
+const waDiscuss = buildWaLink(`Halo Outbound Pujon, saya baru membaca artikel "${article.title}" dan ingin konsultasi rencana acara.`);
+
+const tocItems = [
+  { id: 'ringkasan-artikel', label: 'Pendahuluan' },
+  ...article.sections
+    .map((sec, idx) => (sec.heading ? { id: `bagian-${idx + 1}`, label: sec.heading } : null))
+    .filter((item): item is { id: string; label: string } => item !== null),
+  { id: 'faq-artikel', label: 'Pertanyaan Umum (FAQ)' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: article.title,
+  description: article.excerpt,
+  image: new URL(article.image, SITE.domain).toString(),
+  datePublished: article.publishedIso,
+  author: {
+    '@type': 'Person',
+    name: article.author,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+  },
+};
+---
+
+<BaseLayout
+  title={`${article.title} — Blog Outbound Pujon`}
+  description={article.excerpt}
+  image={article.image}
+  jsonLd={jsonLd}
+>
+  <div class="read-progress" id="articleProgressBar" aria-hidden="true"></div>
+
+  <PageHeader
+    eyebrow={article.category}
+    title={article.title}
+    subtitle={`Ditulis oleh ${article.author} (${article.authorRole}) · ${article.publishedAt} · ${article.readTime}`}
+    breadcrumbs={[
+      { label: 'Beranda', href: '/' },
+      { label: 'Blog', href: '/blog' },
+      { label: article.title },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="detail-layout detail-layout--article">
+        <!-- Isi Artikel -->
+        <article class="detail-main">
+          <div class="article-cover">
+            <img src={article.image} alt={article.imageAlt} loading="eager" />
+          </div>
+
+          <div class="detail-box article-prose">
+            {article.sections.map((sec, idx) => (
+              <section
+                id={sec.heading ? `bagian-${idx + 1}` : idx === 0 ? 'ringkasan-artikel' : undefined}
+                style="display: flex; flex-direction: column; gap: 0.9rem;"
+              >
+                {sec.heading && <h2>{sec.heading}</h2>}
+                {sec.paragraphs.map((p) => (
+                  <p>{p}</p>
+                ))}
+                {sec.bullets && (
+                  <ul>
+                    {sec.bullets.map((b) => (
+                      <li>{b}</li>
+                    ))}
+                  </ul>
+                )}
+                {sec.tip && (
+                  <div class="article-tip">
+                    <strong>Tips Lapangan:</strong> {sec.tip}
+                  </div>
+                )}
+              </section>
+            ))}
+          </div>
+
+          <div class="cta-minimal">
+            <div>
+              <h2>Butuh Bantuan Menyusun Rundown Acara?</h2>
+              <p>Diskusikan jumlah peserta dan kebutuhan tim Anda langsung via WhatsApp.</p>
+            </div>
+            <div class="cta-minimal-actions">
+              <a href={waDiscuss} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                <Icons name="whatsapp" size={16} />
+                <span>Konsultasi WA</span>
+              </a>
+              <a href="/paket" class="blog-read-link">
+                <span>Lihat Paket</span>
+                <Icons name="arrow-right" size={15} />
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Sidebar: Daftar Isi & Paket Terkait -->
+        <aside class="detail-sidebar detail-sidebar-sticky">
+          <div class="detail-box toc-card is-open" id="articleTocCard">
+            <button
+              type="button"
+              class="toc-toggle"
+              id="tocToggleBtn"
+              aria-expanded="true"
+              aria-controls="tocPanelBody"
+            >
+              <span class="toc-toggle-left">
+                <span class="toc-toggle-icon" aria-hidden="true">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="8" y1="6" x2="21" y2="6" />
+                    <line x1="8" y1="12" x2="21" y2="12" />
+                    <line x1="8" y1="18" x2="21" y2="18" />
+                    <circle cx="4" cy="6" r="1" fill="currentColor" />
+                    <circle cx="4" cy="12" r="1" fill="currentColor" />
+                    <circle cx="4" cy="18" r="1" fill="currentColor" />
+                  </svg>
+                </span>
+                <span class="toc-toggle-title">Daftar Isi</span>
+              </span>
+
+              <span class="toc-toggle-right">
+                <span class="toc-count-pill">{tocItems.length} bagian</span>
+                <span class="toc-chevron" aria-hidden="true">
+                  <Icons name="chevron-down" size={16} />
+                </span>
+              </span>
+            </button>
+
+            <div class="toc-body" id="tocPanelBody">
+              <div class="toc-body-inner">
+                <nav aria-label="Daftar isi artikel">
+                  <ol class="toc-list">
+                    {tocItems.map((item, idx) => (
+                      <li>
+                        <a href={`#${item.id}`} class="toc-link">
+                          <span class="toc-num">0{idx + 1}</span>
+                          <span>{item.label}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+                <div class="mt-2" style="padding-top: 0.75rem; border-top: 1px dashed var(--sand-line);">
+                  <button type="button" id="copyArticleLinkBtn" class="btn btn-outline btn-sm btn-block">
+                    <span>Salin Tautan Artikel</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {relatedPaket && (
+            <div class="toc-related-paket">
+              <span class="eyebrow">Paket Terkait Artikel Ini</span>
+              <PaketCard paket={relatedPaket} />
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Artikel Terkait -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Baca Juga</span>
+        <h2 class="section-title">Artikel Outbound &amp; Wisata Lainnya</h2>
+      </div>
+
+      <div class="grid-2" style="gap: 1.75rem;">
+        {relatedArticles.map((item) => (
+          <article class="card">
+            <a href={`/blog/${item.slug}`} class="card-media">
+              <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" />
+              <span class="card-badge">{item.category}</span>
+            </a>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span>{item.publishedAt}</span>
+                <span>·</span>
+                <span>{item.readTime}</span>
+              </div>
+              <h3 class="card-title" style="font-size: 1.15rem;">
+                <a href={`/blog/${item.slug}`}>{item.title}</a>
+              </h3>
+              <p class="card-text">{item.excerpt}</p>
+              <div style="margin-top: auto;">
+                <a href={`/blog/${item.slug}`} class="blog-read-link">
+                  <span>Baca Artikel</span>
+                  <Icons name="arrow-right" size={15} />
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq-artikel">
+    <div class="container">
+      <div class="section-header center">
+        <span class="eyebrow">Pertanyaan Umum</span>
+        <h2 class="section-title">FAQ Seputar Outbound di Pujon</h2>
+        <p class="section-lead">
+          Jawaban cepat untuk pertanyaan yang paling sering diajukan peserta dan panitia sebelum memesan jadwal.
+        </p>
+      </div>
+
+      <div class="faq-list" id="articleFaqList">
+        {FAQS.map((faq, idx) => (
+          <div class:list={['faq-item', { 'is-open': idx === 0 }]}>
+            <button
+              type="button"
+              class="faq-trigger"
+              aria-expanded={idx === 0 ? 'true' : 'false'}
+            >
+              <span>{faq.q}</span>
+              <span class="faq-chevron">
+                <Icons name="chevron-down" size={18} />
+              </span>
+            </button>
+            <div class="faq-panel">
+              <p>{faq.a}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const progressBar = document.getElementById('articleProgressBar');
+  if (progressBar) {
+    const updateProgress = () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      progressBar.style.width = `${pct}%`;
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  const tocCard = document.getElementById('articleTocCard');
+  const tocToggleBtn = document.getElementById('tocToggleBtn');
+  if (tocCard && tocToggleBtn) {
+    tocToggleBtn.addEventListener('click', () => {
+      const isOpen = tocCard.classList.toggle('is-open');
+      tocToggleBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+  }
+
+  const copyBtn = document.getElementById('copyArticleLinkBtn');
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      const label = copyBtn.querySelector('span');
+      if (label) {
+        label.textContent = 'Tautan Berhasil Disalin!';
+        setTimeout(() => {
+          label.textContent = 'Salin Tautan Artikel';
+        }, 2200);
+      }
+    } catch {
+      // Fallback if clipboard blocked
+    }
+  });
+
+  const faqItems = document.querySelectorAll('#articleFaqList .faq-item');
+  faqItems.forEach((item) => {
+    const trigger = item.querySelector('.faq-trigger');
+    trigger?.addEventListener('click', () => {
+      const wasOpen = item.classList.contains('is-open');
+      faqItems.forEach((other) => {
+        other.classList.remove('is-open');
+        other.querySelector('.faq-trigger')?.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) {
+        item.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>

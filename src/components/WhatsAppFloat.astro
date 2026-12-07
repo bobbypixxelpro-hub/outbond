@@ -1,0 +1,49 @@
+---
+import { buildWaLink } from '../data/site';
+import Icons from './Icons.astro';
+
+const waHref = buildWaLink('Halo, saya mau tanya paket outbound Pujon.');
+---
+
+<div class="floating-stack">
+  <button
+    type="button"
+    class="float-top-btn"
+    id="backToTopBtn"
+    aria-label="Kembali ke atas"
+    title="Kembali ke atas"
+  >
+    <Icons name="arrow-up" size={20} />
+  </button>
+
+  <a
+    href={waHref}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="float-wa-btn"
+    aria-label="Chat WhatsApp Outbound Pujon"
+  >
+    <Icons name="whatsapp" size={22} />
+    <span class="float-wa-text">Chat WhatsApp</span>
+  </a>
+</div>
+
+<script>
+  const topBtn = document.getElementById('backToTopBtn');
+  if (topBtn) {
+    const updateVisibility = () => {
+      if (window.scrollY > 400) {
+        topBtn.classList.add('is-visible');
+      } else {
+        topBtn.classList.remove('is-visible');
+      }
+    };
+
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+    updateVisibility();
+
+    topBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+</script>

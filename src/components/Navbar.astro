@@ -1,0 +1,135 @@
+---
+import { NAV_ITEMS, SITE, buildWaLink } from '../data/site';
+import Icons from './Icons.astro';
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+function isActive(href: string): boolean {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+}
+
+const waHref = buildWaLink('Halo, saya mau tanya paket outbound di Pujon.');
+---
+
+<header class="site-navbar" id="siteNavbar">
+  <div class="container nav-inner">
+    <a href="/" class="brand-link" aria-label="Beranda Outbound Pujon">
+      <span class="brand-icon">
+        <Icons name="pine" size={22} />
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">{SITE.name}</span>
+        <span class="brand-sub">{SITE.tagline}</span>
+      </span>
+    </a>
+
+    <nav aria-label="Navigasi utama">
+      <ul class="nav-links">
+        {NAV_ITEMS.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={['nav-link', { 'is-active': isActive(item.href) }]}
+              aria-current={isActive(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <a
+        href={waHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-wa nav-cta-desktop"
+      >
+        <Icons name="whatsapp" size={18} />
+        <span>Chat WhatsApp</span>
+      </a>
+
+      <a
+        href={waHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-wa nav-cta-mobile"
+        aria-label="Chat WhatsApp Outbound Pujon"
+      >
+        <Icons name="whatsapp" size={16} />
+        <span>WhatsApp</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="mobileNavPanel"
+        aria-label="Buka menu navigasi"
+      >
+        <span class="nav-toggle-open">
+          <Icons name="menu" size={22} />
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <div class="nav-mobile-panel" id="mobileNavPanel">
+    <ul class="nav-mobile-list">
+      {NAV_ITEMS.map((item) => (
+        <li>
+          <a
+            href={item.href}
+            class:list={['nav-mobile-link', { 'is-active': isActive(item.href) }]}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+          >
+            <span>{item.label}</span>
+            <Icons name="arrow-right" size={16} />
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <a
+      href={waHref}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-wa-bright btn-block"
+    >
+      <Icons name="whatsapp" size={18} />
+      <span>Konsultasi via WhatsApp</span>
+    </a>
+  </div>
+</header>
+
+<script>
+  const siteNavbar = document.getElementById('siteNavbar');
+  const toggleBtn = document.getElementById('navToggle');
+  const mobilePanel = document.getElementById('mobileNavPanel');
+
+  if (siteNavbar) {
+    const syncScroll = () => {
+      siteNavbar.classList.toggle('is-scrolled', window.scrollY > 12);
+    };
+    window.addEventListener('scroll', syncScroll, { passive: true });
+    syncScroll();
+  }
+
+  if (toggleBtn && mobilePanel) {
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = mobilePanel.classList.toggle('is-open');
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      toggleBtn.setAttribute('aria-label', isOpen ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobilePanel.classList.contains('is-open')) {
+        mobilePanel.classList.remove('is-open');
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+</script>

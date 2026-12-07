@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icons from '../components/Icons.astro';
+---
+
+<BaseLayout
+  title="Halaman Tidak Ditemukan (404) — Outbound Pujon"
+  description="Halaman yang Anda cari tidak tersedia di Outbound Pujon."
+>
+  <section class="section">
+    <div class="container">
+      <div class="detail-box text-center" style="max-width: 620px; margin-inline: auto; padding: 3rem 1.75rem;">
+        <span class="eyebrow">Error 404</span>
+        <h1 class="page-title" style="margin-bottom: 0.75rem;">Halaman Tidak Ditemukan</h1>
+        <p class="section-lead mb-3" style="margin-inline: auto;">
+          Maaf, tautan yang Anda buka mungkin telah dipindahkan atau sudah tidak tersedia. Silakan kembali ke Beranda atau jelajahi daftar paket kami.
+        </p>
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem;">
+          <a href="/" class="btn btn-primary">
+            <span>Kembali ke Beranda</span>
+          </a>
+          <a href="/paket" class="btn btn-outline">
+            <span>Lihat Paket Outbound</span>
+            <Icons name="arrow-right" size={16} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

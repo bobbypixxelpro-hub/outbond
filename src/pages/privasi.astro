@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="Kebijakan Privasi — Outbound Pujon"
+  description="Informasi pengelolaan data kontak dan permintaan penawaran pada website Outbound Pujon."
+>
+  <PageHeader
+    eyebrow="Legal &amp; Privasi"
+    title="Kebijakan Privasi"
+    subtitle="Bagaimana kami menangani informasi yang Anda kirimkan melalui formulir permintaan penawaran."
+    breadcrumbs={[{ label: 'Beranda', href: '/' }, { label: 'Kebijakan Privasi' }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="detail-box article-prose" style="max-width: 820px;">
+        <h2>1. Pengumpulan Data Formulir</h2>
+        <p>
+          Website {SITE.name} tidak menyimpan kata sandi maupun data transaksi kartu pembayaran. Formulir penawaran pada halaman Paket dan Kontak berfungsi untuk merangkum informasi rencana acara Anda (nama, instansi, nomor WhatsApp, jumlah peserta, tanggal, dan kebutuhan acara) dan meneruskannya langsung ke layanan pesan WhatsApp resmi kami.
+        </p>
+
+        <h2>2. Penggunaan Informasi</h2>
+        <p>
+          Informasi yang Anda kirimkan hanya digunakan oleh tim administrasi dan fasilitator {SITE.name} untuk menyusun penawaran harga, rundown kegiatan, serta koordinasi pelaksanaan outbound di Pujon, Malang.
+        </p>
+
+        <h2>3. Keamanan &amp; Kontak</h2>
+        <p>
+          Kami tidak menjual atau membagikan data kontak pelanggan kepada pihak ketiga di luar kebutuhan operasional acara yang disetujui. Jika ada pertanyaan mengenai privasi data, silakan hubungi kami melalui email <a href={`mailto:${SITE.email}`} class="text-pine" style="font-weight:700;">{SITE.email}</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

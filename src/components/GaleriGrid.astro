@@ -1,0 +1,115 @@
+---
+export interface PhotoItem {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+export interface Props {
+  photos: PhotoItem[];
+  id?: string;
+}
+
+const { photos, id = 'galeriLightbox' } = Astro.props;
+---
+
+<div class="gallery-preview-grid" data-lightbox-group={id}>
+  {photos.map((photo, index) => (
+    <button
+      type="button"
+      class="gallery-thumb"
+      data-lb-index={index}
+      data-lb-src={photo.src}
+      data-lb-alt={photo.alt}
+      data-lb-caption={photo.caption || photo.alt}
+      aria-label={`Perbesar foto: ${photo.alt}`}
+    >
+      <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" />
+      {photo.caption && <span class="gallery-thumb-caption">{photo.caption}</span>}
+    </button>
+  ))}
+</div>
+
+<div class="lightbox" id={id} role="dialog" aria-modal="true" aria-label="Pratinjau foto kegiatan">
+  <div class="lightbox-dialog">
+    <button type="button" class="lightbox-btn lightbox-close" data-lb-close aria-label="Tutup pratinjau">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+
+    <img src="" alt="" class="lightbox-img" data-lb-img />
+    <p class="lightbox-caption" data-lb-caption-el></p>
+
+    <div class="lightbox-controls">
+      <button type="button" class="lightbox-btn" data-lb-prev aria-label="Foto sebelumnya">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+      <button type="button" class="lightbox-btn" data-lb-next aria-label="Foto berikutnya">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ id }}>
+  const modal = document.getElementById(id);
+  const group = document.querySelector(`[data-lightbox-group="${id}"]`);
+
+  if (modal && group) {
+    const triggers = Array.from(group.querySelectorAll('[data-lb-index]'));
+    const imgEl = modal.querySelector('[data-lb-img]');
+    const captionEl = modal.querySelector('[data-lb-caption-el]');
+    const closeBtn = modal.querySelector('[data-lb-close]');
+    const prevBtn = modal.querySelector('[data-lb-prev]');
+    const nextBtn = modal.querySelector('[data-lb-next]');
+    let currentIndex = 0;
+
+    const showSlide = (idx) => {
+      if (!triggers.length) return;
+      currentIndex = (idx + triggers.length) % triggers.length;
+      const item = triggers[currentIndex];
+      if (imgEl) {
+        imgEl.setAttribute('src', item.getAttribute('data-lb-src') || '');
+        imgEl.setAttribute('alt', item.getAttribute('data-lb-alt') || '');
+      }
+      if (captionEl) {
+        captionEl.textContent = item.getAttribute('data-lb-caption') || '';
+      }
+    };
+
+    const openModal = (idx) => {
+      showSlide(idx);
+      modal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+    };
+
+    const closeModal = () => {
+      modal.classList.remove('is-open');
+      document.body.style.overflow = '';
+    };
+
+    triggers.forEach((btn, idx) => {
+      btn.addEventListener('click', () => openModal(idx));
+    });
+
+    closeBtn?.addEventListener('click', closeModal);
+    prevBtn?.addEventListener('click', () => showSlide(currentIndex - 1));
+    nextBtn?.addEventListener('click', () => showSlide(currentIndex + 1));
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!modal.classList.contains('is-open')) return;
+      if (e.key === 'Escape') closeModal();
+      if (e.key === 'ArrowLeft') showSlide(currentIndex - 1);
+      if (e.key === 'ArrowRight') showSlide(currentIndex + 1);
+    });
+  }
+</script>

@@ -1,0 +1,60 @@
+---
+import type { PaketItem } from '../data/paket';
+import Icons from './Icons.astro';
+
+export interface Props {
+  paket: PaketItem;
+}
+
+const { paket } = Astro.props;
+---
+
+<article class="card" data-segment={paket.segment}>
+  <a href={`/paket/${paket.slug}`} class="card-media" aria-label={`Lihat detail ${paket.name}`}>
+    <img src={paket.image} alt={paket.imageAlt} loading="lazy" decoding="async" />
+    <span class="card-badge">{paket.categoryLabel}</span>
+  </a>
+
+  <div class="card-body">
+    <div>
+      <h3 class="card-title">
+        <a href={`/paket/${paket.slug}`}>{paket.name}</a>
+      </h3>
+    </div>
+
+    <div class="card-meta-row">
+      <span class="card-meta-item">
+        <Icons name="clock" size={15} />
+        {paket.duration}
+      </span>
+      <span class="card-meta-item">
+        <Icons name="users" size={15} />
+        {paket.capacityLabel}
+      </span>
+    </div>
+
+    <p class="card-text">{paket.shortDesc}</p>
+
+    <ul class="card-highlights">
+      {paket.highlights.slice(0, 3).map((item) => (
+        <li>
+          <Icons name="check" size={15} />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+
+    <div class="card-footer-price">
+      <div>
+        <span class="price-label">Mulai dari</span>
+        <span class="price-value">{paket.price}</span>
+        <span class="price-unit">/ pax</span>
+      </div>
+
+      <a href={`/paket/${paket.slug}`} class="btn btn-primary btn-sm">
+        <span>Lihat Detail</span>
+        <Icons name="arrow-right" size={15} class="icon-arrow-slide" />
+      </a>
+    </div>
+  </div>
+</article>

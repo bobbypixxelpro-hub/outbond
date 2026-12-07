@@ -1,0 +1,98 @@
+---
+import { NAV_ITEMS, SITE, buildWaLink } from '../data/site';
+import { PAKET_LIST } from '../data/paket';
+import Icons from './Icons.astro';
+
+const popularPaket = PAKET_LIST.slice(0, 4);
+const waHref = buildWaLink('Halo, saya mau tanya paket outbound di Pujon.');
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="/" class="brand-link brand-link--light" aria-label="Beranda Outbound Pujon">
+          <span class="brand-icon brand-icon--footer">
+            <Icons name="pine" size={22} />
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">{SITE.name}</span>
+            <span class="brand-sub">{SITE.tagline}</span>
+          </span>
+        </a>
+
+        <p class="footer-desc">
+          Mitra outbound, team building, gathering perusahaan, dan wisata edukasi alam di kawasan hutan pinus sejuk Pujon, Kabupaten Malang.
+        </p>
+
+        <div class="social-row" aria-label="Media sosial Outbound Pujon">
+          <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Instagram Outbound Pujon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+          </a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="TikTok Outbound Pujon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M16.6 5.82s.51.5 0 0A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" />
+            </svg>
+          </a>
+          <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Facebook Outbound Pujon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+            </svg>
+          </a>
+          <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="YouTube Outbound Pujon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.58 7.19a2.75 2.75 0 0 0-1.94-1.95C17.93 4.78 12 4.78 12 4.78s-5.93 0-7.64.46A2.75 2.75 0 0 0 2.42 7.19 28.6 28.6 0 0 0 2 12a28.6 28.6 0 0 0 .42 4.81 2.75 2.75 0 0 0 1.94 1.95c1.71.46 7.64.46 7.64.46s5.93 0 7.64-.46a2.75 2.75 0 0 0 1.94-1.95A28.6 28.6 0 0 0 22 12a28.6 28.6 0 0 0-.42-4.81zM10 15.2V8.8l5.5 3.2-5.5 3.2z" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="footer-title">Navigasi</h3>
+        <ul class="footer-links">
+          {NAV_ITEMS.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))}
+          <li>
+            <a href="/privasi">Kebijakan Privasi</a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-title">Paket Populer</h3>
+        <ul class="footer-links">
+          {popularPaket.map((paket) => (
+            <li>
+              <a href={`/paket/${paket.slug}`}>{paket.name}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-title">Kontak & Lokasi</h3>
+        <ul class="footer-links">
+          <li>{SITE.address}</li>
+          <li>
+            WhatsApp: <a href={waHref} target="_blank" rel="noopener noreferrer">{SITE.phoneDisplay}</a>
+          </li>
+          <li>
+            Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </li>
+          <li>Jam Operasional: {SITE.hours}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>{SITE.copyright}</p>
+    </div>
+  </div>
+</footer>

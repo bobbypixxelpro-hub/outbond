@@ -1,0 +1,204 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icons from '../components/Icons.astro';
+import { PAKET_LIST } from '../data/paket';
+import { SITE, buildWaLink } from '../data/site';
+
+const directWa = buildWaLink('Halo Outbound Pujon, saya mau konsultasi jadwal dan paket outbound.');
+---
+
+<BaseLayout
+  title="Kontak & Lokasi — Outbound Pujon, Malang"
+  description="Kirim permintaan penawaran paket outbound Pujon ke WhatsApp atau lihat alamat lengkap dan peta lokasi di Pujon Kidul, Kabupaten Malang."
+>
+  <PageHeader
+    eyebrow="Hubungi Kami"
+    title="Kontak &amp; Minta Penawaran"
+    subtitle="Isi form di bawah untuk mengirim rincian kebutuhan acara Anda langsung ke WhatsApp tim Outbound Pujon."
+    breadcrumbs={[{ label: 'Beranda', href: '/' }, { label: 'Kontak' }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="detail-layout">
+        <!-- Form Penawaran -->
+        <div class="detail-box">
+          <span class="eyebrow">Form Penawaran Cepat</span>
+          <h2 style="font-size: 1.5rem; margin-bottom: 0.45rem;">Rencanakan Outbound Bersama Kami</h2>
+          <p class="card-text mb-3">
+            Setelah klik tombol kirim, pesan WhatsApp akan terbuka otomatis berisi rangkuman data di bawah.
+          </p>
+
+          <form class="form-grid" id="kontakOfferForm" data-wa-number={SITE.whatsappNumber}>
+            <div class="form-grid form-grid-2">
+              <div class="form-field">
+                <label for="fNama" class="form-label">Nama Lengkap *</label>
+                <input type="text" id="fNama" class="form-input" placeholder="Nama PIC / Pemesan" required />
+              </div>
+
+              <div class="form-field">
+                <label for="fInstansi" class="form-label">Instansi / Perusahaan / Sekolah *</label>
+                <input type="text" id="fInstansi" class="form-input" placeholder="Contoh: PT Maju Bersama / Keluarga" required />
+              </div>
+            </div>
+
+            <div class="form-grid form-grid-2">
+              <div class="form-field">
+                <label for="fWa" class="form-label">Nomor WhatsApp Aktif *</label>
+                <input type="tel" id="fWa" class="form-input" placeholder="0812xxxxxxxx" required />
+              </div>
+
+              <div class="form-field">
+                <label for="fPeserta" class="form-label">Perkiraan Jumlah Peserta *</label>
+                <input type="number" id="fPeserta" class="form-input" min="1" placeholder="Contoh: 60" required />
+              </div>
+            </div>
+
+            <div class="form-grid form-grid-2">
+              <div class="form-field">
+                <label for="fTanggal" class="form-label">Tanggal Rencana Kegiatan *</label>
+                <input type="date" id="fTanggal" class="form-input" required />
+              </div>
+
+              <div class="form-field">
+                <label for="fPaket" class="form-label">Paket yang Diminati *</label>
+                <select id="fPaket" class="form-select" required>
+                  <option value="">-- Pilih Paket --</option>
+                  {PAKET_LIST.map((p) => (
+                    <option value={p.name}>{p.name} ({p.price}/pax)</option>
+                  ))}
+                  <option value="Paket Custom">Paket Custom / Konsultasi</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="fPesan" class="form-label">Catatan atau Kebutuhan Khusus *</label>
+              <textarea
+                id="fPesan"
+                class="form-textarea"
+                placeholder="Contoh: Butuh tambahan aula rapat pagi, menu makan siang halal prasmanan, atau wisata petik apel."
+                required
+              ></textarea>
+            </div>
+
+            <div>
+              <span class="form-label" style="display: block; margin-bottom: 0.45rem;">Pratinjau Pesan WhatsApp Otomatis</span>
+              <div class="wa-preview-box" id="kontakWaPreview">Halo, saya [Nama] dari [Instansi].</div>
+            </div>
+
+            <div>
+              <button type="submit" class="btn btn-wa-bright">
+                <Icons name="whatsapp" size={19} />
+                <span>Kirim Penawaran via WhatsApp</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Info Kontak -->
+        <aside class="detail-sidebar">
+          <div class="detail-box" style="display: flex; flex-direction: column; gap: 1.15rem;">
+            <div>
+              <span class="eyebrow">Informasi Resmi</span>
+              <h2 style="font-size: 1.35rem;">Sekretariat &amp; Basecamp</h2>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
+              <Icons name="map-pin" size={20} class="text-pine" />
+              <div>
+                <strong style="display: block;">Alamat Venue</strong>
+                <span class="card-text">{SITE.address}</span>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
+              <Icons name="phone" size={20} class="text-pine" />
+              <div>
+                <strong style="display: block;">WhatsApp &amp; Telepon</strong>
+                <a href={directWa} target="_blank" rel="noopener noreferrer" class="text-pine" style="font-weight: 700;">
+                  {SITE.phoneDisplay}
+                </a>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
+              <Icons name="mail" size={20} class="text-pine" />
+              <div>
+                <strong style="display: block;">Email Penawaran Resmi</strong>
+                <a href={`mailto:${SITE.email}`} class="text-pine" style="font-weight: 700;">
+                  {SITE.email}
+                </a>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 0.75rem; align-items: flex-start;">
+              <Icons name="clock" size={20} class="text-pine" />
+              <div>
+                <strong style="display: block;">Jam Operasional Admin</strong>
+                <span class="card-text">{SITE.hours}</span>
+              </div>
+            </div>
+
+            <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-block">
+              <Icons name="map-pin" size={17} />
+              <span>Buka Rute di Google Maps</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <div class="mt-4">
+        <iframe
+          class="map-frame"
+          title="Peta Lokasi Outbound Pujon Malang"
+          src={SITE.mapsEmbedUrl}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const form = document.getElementById('kontakOfferForm') as HTMLFormElement | null;
+  const previewEl = document.getElementById('kontakWaPreview');
+
+  function buildMessage() {
+    const nama = (document.getElementById('fNama') as HTMLInputElement).value.trim() || '[Nama]';
+    const instansi = (document.getElementById('fInstansi') as HTMLInputElement).value.trim() || '[Instansi]';
+    const waPemesan = (document.getElementById('fWa') as HTMLInputElement).value.trim() || '[No. WA]';
+    const peserta = (document.getElementById('fPeserta') as HTMLInputElement).value.trim() || '[___]';
+    const tanggal = (document.getElementById('fTanggal') as HTMLInputElement).value.trim() || '[___]';
+    const paket = (document.getElementById('fPaket') as HTMLSelectElement).value.trim() || '[Belum dipilih]';
+    const pesan = (document.getElementById('fPesan') as HTMLTextAreaElement).value.trim() || '[Catatan acara]';
+
+    return [
+      `Halo, saya ${nama} dari ${instansi}.`,
+      `No. WA: ${waPemesan}`,
+      `Paket: ${paket}`,
+      `Jumlah peserta: ${peserta} orang`,
+      `Tanggal: ${tanggal}`,
+      `Pesan: ${pesan}`,
+    ].join('\n');
+  }
+
+  if (form) {
+    const syncPreview = () => {
+      if (previewEl) previewEl.textContent = buildMessage();
+    };
+    form.addEventListener('input', syncPreview);
+    form.addEventListener('change', syncPreview);
+    syncPreview();
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const waNumber = form.getAttribute('data-wa-number') || '6282142789136';
+      const text = buildMessage();
+      const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  }
+</script>

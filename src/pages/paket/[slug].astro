@@ -1,0 +1,385 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import PaketCard from '../../components/PaketCard.astro';
+import GaleriGrid from '../../components/GaleriGrid.astro';
+import Icons from '../../components/Icons.astro';
+import { PAKET_LIST } from '../../data/paket';
+import { SITE, buildWaLink } from '../../data/site';
+
+export function getStaticPaths() {
+  return PAKET_LIST.map((paket) => ({
+    params: { slug: paket.slug },
+    props: { paket },
+  }));
+}
+
+const { paket } = Astro.props;
+
+const relatedPackages = PAKET_LIST.filter((p) => p.slug !== paket.slug).slice(0, 3);
+const defaultPax = Math.max(paket.minPax, 40);
+const directWaHref = buildWaLink(
+  `Halo, saya mau tanya paket ${paket.name}.\nJumlah peserta: ___ orang\nTanggal rencana: ___\nMohon info harga & rundown-nya, terima kasih.`
+);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: paket.name,
+  description: paket.shortDesc,
+  image: new URL(paket.image, SITE.domain).toString(),
+  offers: {
+    '@type': 'Offer',
+    priceCurrency: 'IDR',
+    price: paket.priceNumeric,
+    availability: 'https://schema.org/InStock',
+  },
+};
+---
+
+<BaseLayout
+  title={`${paket.name} — Outbound Pujon, Malang`}
+  description={paket.shortDesc}
+  image={paket.image}
+  jsonLd={jsonLd}
+>
+  <PageHeader
+    eyebrow={paket.categoryLabel}
+    title={paket.name}
+    subtitle={paket.shortDesc}
+    breadcrumbs={[
+      { label: 'Beranda', href: '/' },
+      { label: 'Paket', href: '/paket' },
+      { label: paket.name },
+    ]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="detail-layout">
+        <!-- Main Content -->
+        <div class="detail-main">
+          <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+            <div class="hero-frame">
+              <img id="paketMainPhoto" src={paket.image} alt={paket.imageAlt} loading="eager" />
+            </div>
+
+            {paket.galleryImages.length > 1 && (
+              <div class="paket-thumb-strip" role="group" aria-label="Pilih foto pratinjau paket">
+                {paket.galleryImages.map((img, idx) => (
+                  <button
+                    type="button"
+                    class:list={['paket-thumb-btn', { 'is-active': idx === 0 }]}
+                    data-swap-src={img.src}
+                    data-swap-alt={img.alt}
+                    aria-label={`Tampilkan foto: ${img.alt}`}
+                  >
+                    <img src={img.src} alt={img.alt} loading="lazy" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div class="detail-box">
+            <h2 style="font-size: 1.4rem; margin-bottom: 0.75rem;">Deskripsi Program</h2>
+            <p class="card-text" style="color: var(--ink); font-size: 1rem;">
+              {paket.description}
+            </p>
+          </div>
+
+          <div class="detail-box">
+            <h2 style="font-size: 1.4rem; margin-bottom: 1rem;">Dokumentasi Kegiatan Paket Ini</h2>
+            <GaleriGrid
+              photos={paket.galleryImages.map((img) => ({
+                src: img.src,
+                alt: img.alt,
+                caption: img.alt,
+              }))}
+              id={`galeri-${paket.slug}`}
+            />
+          </div>
+
+          <div class="detail-box">
+            <h2 style="font-size: 1.4rem; margin-bottom: 1rem;">Contoh Rundown Acara</h2>
+            <ul class="rundown-list">
+              {paket.rundown.map((step) => (
+                <li class="rundown-item">
+                  <span class="rundown-time">{step.time}</span>
+                  <span>{step.activity}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="grid-2" style="gap: 1.5rem;">
+            <div class="detail-box">
+              <h2 style="font-size: 1.25rem; margin-bottom: 0.9rem;">Sudah Termasuk</h2>
+              <ul class="card-highlights" style="border-top: none; padding-top: 0; gap: 0.65rem;">
+                {paket.included.map((item) => (
+                  <li>
+                    <Icons name="check" size={16} />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="detail-box">
+              <h2 style="font-size: 1.25rem; margin-bottom: 0.9rem;">Belum Termasuk</h2>
+              <ul class="card-highlights" style="border-top: none; padding-top: 0; gap: 0.65rem;">
+                {paket.excluded.map((item) => (
+                  <li style="color: var(--muted);">
+                    <span style="font-weight: 800; color: var(--terra);">—</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div class="detail-box">
+            <h2 style="font-size: 1.4rem; margin-bottom: 1rem;">Skema Harga Berdasarkan Jumlah Peserta</h2>
+            <div class="table-wrap">
+              <table class="pricing-table">
+                <thead>
+                  <tr>
+                    <th>Jumlah Peserta</th>
+                    <th>Harga / Pax</th>
+                    <th>Keterangan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {paket.pricingTiers.map((tier, idx) => (
+                    <tr class:list={[{ 'is-highlighted': idx === 1 }]}>
+                      <td><strong>{tier.paxRange}</strong></td>
+                      <td style="color: var(--terra-dark); font-weight: 800;">{tier.pricePerPax}</td>
+                      <td class="text-muted">{tier.note}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="detail-box">
+            <h2 style="font-size: 1.3rem; margin-bottom: 0.85rem;">Syarat &amp; Ketentuan Singkat</h2>
+            <ul style="padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.5rem; color: var(--muted); font-size: 0.94rem;">
+              {paket.terms.map((t) => (
+                <li>{t}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="detail-box" style="background-color: var(--pine-soft);">
+            <div style="color: var(--terra-dark); font-weight: 800; font-size: 0.9rem; margin-bottom: 0.5rem;">
+              ★★★★★ Testimoni Peserta {paket.name}
+            </div>
+            <p style="font-size: 1.02rem; color: var(--pine-dark); margin-bottom: 0.85rem;">
+              “{paket.testimonial.quote}”
+            </p>
+            <strong style="display: block; color: var(--pine-dark);">{paket.testimonial.author}</strong>
+            <span class="text-muted" style="font-size: 0.86rem;">{paket.testimonial.role}</span>
+          </div>
+        </div>
+
+        <!-- Sticky Booking Sidebar + Kalkulator Estimasi -->
+        <aside class="detail-sidebar detail-sidebar-sticky">
+          <div class="detail-box" style="border-color: rgba(20, 69, 82, 0.25);">
+            <span class="eyebrow">Simulasi &amp; Ringkasan</span>
+            <div style="margin-bottom: 1rem;">
+              <span class="price-label">Investasi mulai dari</span>
+              <span class="price-value" style="font-size: 1.75rem;">{paket.price}</span>
+              <span class="price-unit">/ peserta</span>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 0.65rem; padding-block: 0.95rem; border-block: 1px solid var(--sand-line); margin-bottom: 1.15rem; font-size: 0.92rem;">
+              <div style="display: flex; justify-content: space-between; gap: 0.75rem;">
+                <span class="text-muted">Durasi</span>
+                <strong>{paket.duration}</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; gap: 0.75rem;">
+                <span class="text-muted">Kapasitas</span>
+                <strong>{paket.capacityLabel}</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; gap: 0.75rem;">
+                <span class="text-muted">Segmen</span>
+                <strong>{paket.categoryLabel}</strong>
+              </div>
+            </div>
+
+            <!-- Kalkulator Estimasi Biaya Interaktif -->
+            <div style="margin-bottom: 1.15rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem;">
+                <label for="paxRangeSlider" class="form-label" style="margin: 0;">Simulasi Jumlah Peserta</label>
+                <strong id="paxRangeValue" style="color: var(--pine);">{defaultPax} orang</strong>
+              </div>
+              <input
+                type="range"
+                id="paxRangeSlider"
+                class="range-slider"
+                min={paket.minPax}
+                max={paket.maxPax}
+                value={defaultPax}
+                data-base-price={paket.priceNumeric}
+                data-paket-name={paket.name}
+                data-wa-number={SITE.whatsappNumber}
+              />
+              <div class="estimator-result mt-2">
+                <span style="font-size: 0.78rem; font-weight: 700; color: var(--muted);">
+                  Perkiraan Total Anggaran
+                </span>
+                <span class="estimator-total" id="estimatorTotalText">
+                  Rp{(defaultPax * paket.priceNumeric).toLocaleString('id-ID')}
+                </span>
+                <span style="font-size: 0.76rem; color: var(--muted);">
+                  *Estimasi awal; rombongan besar bisa mendapat penyesuaian harga.
+                </span>
+              </div>
+            </div>
+
+            <a
+              id="directWaSidebarBtn"
+              href={directWaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-wa-bright btn-block"
+            >
+              <Icons name="whatsapp" size={19} />
+              <span>Tanya Paket via WhatsApp</span>
+            </a>
+          </div>
+
+          <div class="detail-box">
+            <h3 style="font-size: 1.15rem; margin-bottom: 0.45rem;">Minta Penawaran Cepat</h3>
+            <p class="card-text mb-2">
+              Isi data singkat di bawah, lalu lanjutkan otomatis ke WhatsApp admin.
+            </p>
+
+            <form
+              class="form-grid"
+              id="quickPaketOfferForm"
+              data-paket-name={paket.name}
+              data-wa-number={SITE.whatsappNumber}
+            >
+              <div class="form-field">
+                <label for="offerNama" class="form-label">Nama PIC / Instansi</label>
+                <input type="text" id="offerNama" class="form-input" placeholder="Contoh: Raka — PT Sejahtera" required />
+              </div>
+
+              <div class="form-field">
+                <label for="offerPax" class="form-label">Perkiraan Jumlah Peserta</label>
+                <input type="number" id="offerPax" class="form-input" min="1" value={defaultPax} required />
+              </div>
+
+              <div class="form-field">
+                <label for="offerTanggal" class="form-label">Tanggal Rencana</label>
+                <input type="date" id="offerTanggal" class="form-input" required />
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block">
+                <Icons name="whatsapp" size={17} />
+                <span>Kirim ke WhatsApp</span>
+              </button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paket Terkait -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Pilihan Lainnya</span>
+        <h2 class="section-title">Paket Outbound Pujon Terkait</h2>
+      </div>
+
+      <div class="grid-3">
+        {relatedPackages.map((item) => (
+          <PaketCard paket={item} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Interactive Main Photo Switcher
+  const mainPhoto = document.getElementById('paketMainPhoto') as HTMLImageElement | null;
+  const thumbBtns = document.querySelectorAll('.paket-thumb-btn');
+  thumbBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const src = btn.getAttribute('data-swap-src');
+      const alt = btn.getAttribute('data-swap-alt');
+      if (mainPhoto && src) {
+        mainPhoto.src = src;
+        if (alt) mainPhoto.alt = alt;
+      }
+      thumbBtns.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+    });
+  });
+
+  // Interactive Cost Estimator & Sync with Form / WA button
+  const slider = document.getElementById('paxRangeSlider') as HTMLInputElement | null;
+  const paxValEl = document.getElementById('paxRangeValue');
+  const totalEl = document.getElementById('estimatorTotalText');
+  const offerPaxInput = document.getElementById('offerPax') as HTMLInputElement | null;
+  const directWaBtn = document.getElementById('directWaSidebarBtn') as HTMLAnchorElement | null;
+
+  function syncEstimator(pax: number) {
+    if (!slider) return;
+    const basePrice = Number(slider.getAttribute('data-base-price') || '150000');
+    const paketName = slider.getAttribute('data-paket-name') || 'Outbound Pujon';
+    const waNumber = slider.getAttribute('data-wa-number') || '6282142789136';
+
+    if (paxValEl) paxValEl.textContent = `${pax} orang`;
+    if (totalEl) totalEl.textContent = `Rp${(pax * basePrice).toLocaleString('id-ID')}`;
+    if (offerPaxInput) offerPaxInput.value = String(pax);
+    if (directWaBtn) {
+      const msg = [
+        `Halo, saya mau tanya paket ${paketName}.`,
+        `Perkiraan jumlah peserta: ${pax} orang`,
+        'Mohon info harga & rundown-nya, terima kasih.',
+      ].join('\n');
+      directWaBtn.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
+    }
+  }
+
+  slider?.addEventListener('input', () => {
+    syncEstimator(Number(slider.value));
+  });
+
+  offerPaxInput?.addEventListener('input', () => {
+    const val = Number(offerPaxInput.value);
+    if (slider && val >= Number(slider.min) && val <= Number(slider.max)) {
+      slider.value = String(val);
+      syncEstimator(val);
+    }
+  });
+
+  // Quick Offer Form
+  const form = document.getElementById('quickPaketOfferForm') as HTMLFormElement | null;
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const paketName = form.getAttribute('data-paket-name') || 'Outbound Pujon';
+      const waNumber = form.getAttribute('data-wa-number') || '6282142789136';
+      const nama = (document.getElementById('offerNama') as HTMLInputElement).value.trim();
+      const pax = (document.getElementById('offerPax') as HTMLInputElement).value.trim();
+      const tanggal = (document.getElementById('offerTanggal') as HTMLInputElement).value.trim();
+
+      const text = [
+        `Halo, saya ${nama} mau tanya paket ${paketName}.`,
+        `Jumlah peserta: ${pax} orang`,
+        `Tanggal rencana: ${tanggal}`,
+        'Mohon info harga & rundown-nya, terima kasih.',
+      ].join('\n');
+
+      const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  }
+</script>

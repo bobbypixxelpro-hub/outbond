@@ -1,0 +1,121 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import GaleriGrid from '../../components/GaleriGrid.astro';
+import Icons from '../../components/Icons.astro';
+import { GALERI_ALBUMS } from '../../data/galeri';
+
+const categories = ['Semua', 'Team Building', 'Fun Games', 'Pelajar', 'Camping', 'Family Gathering'] as const;
+
+const allPhotos = GALERI_ALBUMS.flatMap((album) =>
+  album.photos.map((photo) => ({
+    src: photo.src,
+    alt: photo.alt,
+    caption: `${album.title} — ${photo.caption}`,
+  }))
+);
+---
+
+<BaseLayout
+  title="Galeri Kegiatan — Outbound Pujon, Malang"
+  description="Dokumentasi foto dan album kegiatan team building, fun games, LDKS pelajar, camping hutan pinus, dan family gathering di Pujon."
+>
+  <PageHeader
+    eyebrow="Dokumentasi Asli"
+    title="Galeri Kegiatan Outbound Pujon"
+    subtitle="Telusuri album per instansi atau klik langsung foto di bagian bawah untuk membuka lightbox pratinjau."
+    breadcrumbs={[{ label: 'Beranda', href: '/' }, { label: 'Galeri' }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="filter-toolbar">
+        <div class="filter-bar" role="tablist" aria-label="Filter kategori galeri">
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              class:list={['filter-btn', { 'is-active': idx === 0 }]}
+              data-galeri-filter={cat}
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+        <span class="filter-count" id="galeriCountBadge">Menampilkan {GALERI_ALBUMS.length} album</span>
+      </div>
+
+      <div class="grid-3" id="galeriAlbumGrid">
+        {GALERI_ALBUMS.map((album) => (
+          <article class="card" data-category={album.category}>
+            <a href={`/galeri/${album.slug}`} class="card-media" aria-label={`Buka album ${album.title}`}>
+              <img src={album.coverImage} alt={album.coverAlt} loading="lazy" decoding="async" />
+              <span class="card-badge">{album.category}</span>
+            </a>
+            <div class="card-body">
+              <div class="card-meta-row">
+                <span>{album.date}</span>
+                <span>·</span>
+                <span>{album.participants}</span>
+              </div>
+              <h2 class="card-title" style="font-size: 1.15rem;">
+                <a href={`/galeri/${album.slug}`}>{album.title}</a>
+              </h2>
+              <p class="card-text">{album.description}</p>
+              <div style="margin-top: auto; padding-top: 0.4rem;">
+                <a href={`/galeri/${album.slug}`} class="btn btn-outline btn-sm">
+                  <span>Buka Album ({album.photos.length} Foto)</span>
+                  <Icons name="arrow-right" size={15} />
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Sorotan Foto</span>
+        <h2 class="section-title">Lightbox Momen Lapangan</h2>
+        <p class="section-lead">Klik foto untuk memperbesar, gunakan panah kiri/kanan atau tombol ESC untuk menutup.</p>
+      </div>
+
+      <GaleriGrid photos={allPhotos.slice(0, 9)} id="galeriMainLightbox" />
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const filterBtns = document.querySelectorAll('.filter-btn[data-galeri-filter]');
+  const albumCards = document.querySelectorAll('#galeriAlbumGrid [data-category]');
+  const countBadge = document.getElementById('galeriCountBadge');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.getAttribute('data-galeri-filter');
+
+      filterBtns.forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+
+      let visibleCount = 0;
+      albumCards.forEach((card) => {
+        const cat = card.getAttribute('data-category');
+        const show = selected === 'Semua' || cat === selected;
+        (card as HTMLElement).style.display = show ? '' : 'none';
+        if (show) visibleCount += 1;
+      });
+
+      if (countBadge) {
+        countBadge.textContent = `Menampilkan ${visibleCount} album`;
+      }
+    });
+  });
+</script>

@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icons from '../components/Icons.astro';
+import { SITE, buildWaLink } from '../data/site';
+
+const waConsult = buildWaLink('Halo Outbound Pujon, saya ingin konsultasi venue dan jadwal survey lokasi.');
+
+const nilaiUtama = [
+  {
+    icon: 'shield',
+    title: 'Keamanan & Standar Prosedur',
+    desc: 'Pengecekan alat berkala, briefing keselamatan wajib sebelum aktivitas, serta kesiapan tim P3K di lokasi.',
+  },
+  {
+    icon: 'users',
+    title: 'Kebersamaan yang Bermakna',
+    desc: 'Permainan dirancang inklusif agar seluruh peserta dari berbagai usia dan divisi merasa terlibat aktif.',
+  },
+  {
+    icon: 'compass',
+    title: 'Edukasi & Pelestarian Alam',
+    desc: 'Mengajak peserta mengenal potensi pedesaan dataran tinggi Pujon sambil menjaga kebersihan kawasan hutan pinus.',
+  },
+];
+
+const fasilitasVenue = [
+  'Lapangan rumput utama berkapasitas hingga 300 peserta',
+  'Pendopo & aula semi-outdoor untuk backup cuaca hujan',
+  'Zona hutan pinus teduh & area camping ground 24 jam',
+  'Toilet bersih terpisah & musala nyaman kapasitas besar',
+  'Area parkir luas masuk bus pariwisata big bus (50–59 seat)',
+  'Dapur prasmanan higienis dengan sajian hangat khas pedesaan',
+];
+---
+
+<BaseLayout
+  title="Tentang Kami — Outbound Pujon, Malang"
+  description="Mengenal profil Outbound Pujon, tim fasilitator berpengalaman, fasilitas venue hutan pinus, serta rute menuju lokasi di Kabupaten Malang."
+>
+  <PageHeader
+    eyebrow="Profil & Venue"
+    title="Tentang Outbound Pujon"
+    subtitle="Menghadirkan pengalaman team building, edukasi alam, dan gathering berkesan di dataran tinggi Pujon yang sejuk dan asri."
+    breadcrumbs={[{ label: 'Beranda', href: '/' }, { label: 'Tentang' }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2" style="align-items: center;">
+        <div class="hero-frame">
+          <img
+            src="/images/paket/gathering-perusahaan.jpg"
+            alt="Kegiatan gathering dan outbound di kawasan hijau Outbound Pujon"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div class="detail-main" style="gap: 1.1rem;">
+          <span class="eyebrow">Cerita Kami</span>
+          <h2 class="section-title">Dari Hutan Pinus Pujon untuk Kebersamaan Tim Anda</h2>
+          <p class="card-text">
+            Outbound Pujon lahir dari kebutuhan banyak perusahaan, sekolah, dan komunitas di Jawa Timur akan lokasi kegiatan luar ruang yang sejuk namun tetap tenang, tidak terlalu padat seperti pusat keramaian kota wisata.
+          </p>
+          <p class="card-text">
+            Didukung oleh trainer berpengalaman lebih dari 8 tahun serta kemitraan dengan warga dan pelaku wisata lokal Pujon Kidul, kami merancang program yang menggabungkan dinamika kelompok, kuliner rumahan hangat, dan keindahan alam pegunungan.
+          </p>
+          <div class="mt-1">
+            <a href="/paket" class="btn btn-primary">
+              <span>Lihat Pilihan Paket</span>
+              <Icons name="arrow-right" size={17} />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header center">
+        <span class="eyebrow">Visi, Misi &amp; Nilai</span>
+        <h2 class="section-title">Tiga Pilar Pelayanan Lapangan Kami</h2>
+      </div>
+
+      <div class="grid-3">
+        {nilaiUtama.map((item) => (
+          <div class="feature-card">
+            <div class="feature-icon">
+              <Icons name={item.icon as any} size={22} />
+            </div>
+            <h3 style="font-size: 1.15rem;">{item.title}</h3>
+            <p class="card-text">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-2">
+        <div class="detail-box">
+          <span class="eyebrow">Fasilitas Venue</span>
+          <h2 style="font-size: 1.45rem; margin-bottom: 1rem;">Lengkap untuk Acara Sehari Maupun Menginap</h2>
+          <ul class="card-highlights" style="border-top: none; padding-top: 0; gap: 0.7rem;">
+            {fasilitasVenue.map((f) => (
+              <li>
+                <Icons name="check" size={17} />
+                <span>{f}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="detail-box">
+          <span class="eyebrow">Akses &amp; Rute Lokasi</span>
+          <h2 style="font-size: 1.45rem; margin-bottom: 1rem;">Mudah Dijangkau Rombongan Bus</h2>
+          <div style="display: flex; flex-direction: column; gap: 0.9rem;">
+            <div>
+              <strong>Dari Pusat Kota Batu (± 25–30 menit)</strong>
+              <p class="card-text">Melalui Jl. Raya Selecta / Payung ke arah Pujon Kidul. Jalan aspal lebar dan ramah bus besar.</p>
+            </div>
+            <div>
+              <strong>Dari Kota Malang (± 50–60 menit)</strong>
+              <p class="card-text">Via Karangploso – Pendem – Kota Batu – Pujon. Tersedia area transit untuk rombongan pagi.</p>
+            </div>
+            <div>
+              <strong>Dari Surabaya / Sidoarjo (± 2 – 2,5 jam)</strong>
+              <p class="card-text">Keluar Tol Singosari atau Pandaan menuju arah Batu–Pujon.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <iframe
+          class="map-frame"
+          title="Peta Lokasi Outbound Pujon di Pujon Kidul, Kabupaten Malang"
+          src={SITE.mapsEmbedUrl}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+
+      <div class="cta-banner mt-4">
+        <div>
+          <h2>Ingin Survey Lokasi Terlebih Dahulu?</h2>
+          <p>PIC perusahaan atau panitia sekolah dapat menjadwalkan survey lokasi gratis bersama koordinator lapangan kami.</p>
+        </div>
+        <div class="cta-banner-actions">
+          <a href={waConsult} target="_blank" rel="noopener noreferrer" class="btn btn-wa-bright">
+            <Icons name="whatsapp" size={18} />
+            <span>Jadwalkan Survey via WA</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

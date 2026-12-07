@@ -1,0 +1,43 @@
+---
+export interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
+export interface Props {
+  title: string;
+  subtitle?: string;
+  eyebrow?: string;
+  breadcrumbs: BreadcrumbItem[];
+}
+
+const { title, subtitle, eyebrow, breadcrumbs } = Astro.props;
+---
+
+<section class="page-header">
+  <div class="container">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        {breadcrumbs.map((crumb, idx) => {
+          const isLast = idx === breadcrumbs.length - 1;
+          return (
+            <>
+              <li>
+                {crumb.href && !isLast ? (
+                  <a href={crumb.href}>{crumb.label}</a>
+                ) : (
+                  <span aria-current="page">{crumb.label}</span>
+                )}
+              </li>
+              {!isLast && <li class="breadcrumb-sep" aria-hidden="true">/</li>}
+            </>
+          );
+        })}
+      </ol>
+    </nav>
+
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h1 class="page-title">{title}</h1>
+    {subtitle && <p class="page-subtitle">{subtitle}</p>}
+  </div>
+</section>
