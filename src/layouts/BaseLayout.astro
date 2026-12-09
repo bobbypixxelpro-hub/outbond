@@ -15,7 +15,7 @@ export interface Props {
 const {
   title,
   description = SITE.description,
-  image = '/og-image.jpg',
+  image = '/og-image.webp',
   jsonLd,
 } = Astro.props;
 
@@ -42,11 +42,11 @@ const ogImageUrl = new URL(image, SITE.domain).toString();
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
 
-    <!-- Fonts: Fraunces (warm editorial display) + Plus Jakarta Sans (clean UI) -->
+    <!-- Fonts: Playfair Display (editorial serif) + DM Sans (refined UI sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
       rel="stylesheet"
     />
 

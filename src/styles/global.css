@@ -1,31 +1,31 @@
 :root {
-  --pine: #144552;
-  --pine-dark: #0c2c35;
-  --pine-deep: #092229;
-  --pine-mid: #1d5f70;
-  --pine-soft: #e1f0f4;
-  --terra: #e06336;
-  --terra-dark: #bf4b21;
-  --cream: #faf8f4;
-  --cream-dark: #edf2f4;
-  --sand-line: #d4dfe2;
+  --pine: #1d3c34;
+  --pine-dark: #122620;
+  --pine-deep: #0c1c17;
+  --pine-mid: #2a564b;
+  --pine-soft: #e6efe9;
+  --terra: #c26a3d;
+  --terra-dark: #9e4f28;
+  --cream: #f9f7f2;
+  --cream-dark: #f0ece2;
+  --sand-line: #ded8ca;
   --card: #ffffff;
-  --ink: #1b2a30;
-  --muted: #4f646c;
+  --ink: #1e2824;
+  --muted: #5a6761;
   --wa: #25d366;
   --wa-dark: #1da851;
 
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
 
   --radius-card: 1rem;
   --radius-lg: 1.25rem;
   --radius-pill: 999px;
-  --shadow-sm: 0 2px 10px rgba(12, 44, 53, 0.05);
-  --shadow-card: 0 6px 20px rgba(12, 44, 53, 0.06);
-  --shadow-hover: 0 14px 30px rgba(12, 44, 53, 0.11);
-  --shadow-hero: 0 18px 38px rgba(9, 34, 41, 0.14);
-  --border-cream: 1.5px solid var(--sand-line);
+  --shadow-sm: 0 2px 10px rgba(18, 38, 32, 0.05);
+  --shadow-card: 0 6px 20px rgba(18, 38, 32, 0.06);
+  --shadow-hover: 0 14px 30px rgba(18, 38, 32, 0.11);
+  --shadow-hero: 0 18px 38px rgba(12, 28, 23, 0.14);
+  --border-cream: 1px solid var(--sand-line);
   --container-max: 1180px;
 }
 
@@ -42,6 +42,11 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+::selection {
+  background-color: var(--pine-soft);
+  color: var(--pine-dark);
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -49,7 +54,7 @@ body {
   line-height: 1.68;
   color: var(--ink);
   background-color: var(--cream);
-  background-image: radial-gradient(rgba(20, 69, 82, 0.04) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(29, 60, 52, 0.04) 1px, transparent 1px);
   background-size: 24px 24px;
   max-width: 100%;
   overflow-x: clip;
@@ -167,14 +172,14 @@ ul, ol {
 
 .section-soft {
   background-color: var(--pine-soft);
-  border-block: 1px solid rgba(20, 69, 82, 0.14);
+  border-block: 1px solid rgba(29, 60, 52, 0.14);
 }
 
 .section-pine {
   background-color: var(--pine-deep);
   background-image:
-    radial-gradient(circle at 85% 15%, rgba(29, 95, 112, 0.35), transparent 45%),
-    radial-gradient(circle at 12% 88%, rgba(224, 99, 54, 0.16), transparent 40%);
+    radial-gradient(circle at 85% 15%, rgba(42, 86, 75, 0.35), transparent 45%),
+    radial-gradient(circle at 12% 88%, rgba(194, 106, 61, 0.16), transparent 40%);
   color: var(--cream);
 }
 
@@ -185,7 +190,7 @@ ul, ol {
 }
 
 .section-pine .eyebrow {
-  color: #f6b193;
+  color: #eab696;
 }
 
 .section-pine .section-lead {
@@ -295,12 +300,12 @@ ul, ol {
 .btn-primary {
   background-color: var(--pine);
   color: #fff;
-  box-shadow: 0 5px 14px rgba(20, 69, 82, 0.22);
+  box-shadow: 0 5px 14px rgba(29, 60, 52, 0.22);
 }
 
 .btn-primary:hover {
   background-color: var(--pine-mid);
-  box-shadow: 0 8px 20px rgba(20, 69, 82, 0.28);
+  box-shadow: 0 8px 20px rgba(29, 60, 52, 0.28);
 }
 
 .btn-wa {
@@ -334,7 +339,7 @@ ul, ol {
 
 .btn-outline {
   background-color: var(--card);
-  border-color: rgba(20, 69, 82, 0.3);
+  border-color: rgba(29, 60, 52, 0.3);
   color: var(--pine-dark);
 }
 
@@ -367,7 +372,7 @@ ul, ol {
   position: sticky;
   top: 0;
   z-index: 1030;
-  background-color: rgba(248, 250, 252, 0.92);
+  background-color: rgba(249, 247, 242, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--sand-line);
@@ -375,8 +380,8 @@ ul, ol {
 }
 
 .site-navbar.is-scrolled {
-  background-color: rgba(248, 250, 252, 0.97);
-  box-shadow: 0 4px 18px rgba(12, 44, 53, 0.08);
+  background-color: rgba(249, 247, 242, 0.97);
+  box-shadow: 0 4px 18px rgba(18, 38, 32, 0.08);
 }
 
 .nav-inner {
@@ -520,7 +525,7 @@ ul, ol {
   opacity: 1;
   border-top-width: 1px;
   padding: 1.15rem 1.25rem 1.4rem;
-  box-shadow: 0 14px 28px rgba(12, 44, 53, 0.08);
+  box-shadow: 0 14px 28px rgba(18, 38, 32, 0.08);
 }
 
 .nav-mobile-list {
@@ -616,8 +621,8 @@ ul, ol {
   position: relative;
   padding-block: 2.25rem 3.25rem;
   background:
-    radial-gradient(circle at 8% 12%, rgba(225, 240, 244, 0.9), transparent 44%),
-    radial-gradient(circle at 92% 84%, rgba(237, 242, 244, 0.95), transparent 48%),
+    radial-gradient(circle at 8% 12%, rgba(230, 239, 233, 0.9), transparent 44%),
+    radial-gradient(circle at 92% 84%, rgba(240, 236, 226, 0.95), transparent 48%),
     var(--cream);
   border-bottom: 1px solid var(--sand-line);
 }
@@ -695,7 +700,7 @@ ul, ol {
   gap: 0.48rem;
   padding: 0.52rem 0.95rem;
   border-radius: var(--radius-pill);
-  background-color: rgba(9, 34, 41, 0.88);
+  background-color: rgba(12, 28, 23, 0.88);
   backdrop-filter: blur(6px);
   color: var(--cream);
   font-size: 0.8rem;
@@ -872,7 +877,7 @@ ul, ol {
 .card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-hover);
-  border-color: rgba(20, 69, 82, 0.36);
+  border-color: rgba(29, 60, 52, 0.36);
 }
 
 .card-static:hover {
@@ -1027,7 +1032,7 @@ ul, ol {
 
 .feature-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(20, 69, 82, 0.35);
+  border-color: rgba(29, 60, 52, 0.35);
   box-shadow: var(--shadow-card);
 }
 
@@ -1044,7 +1049,7 @@ ul, ol {
   height: 44px;
   border-radius: 0.8rem;
   background-color: var(--pine-soft);
-  border: 1px solid rgba(20, 69, 82, 0.14);
+  border: 1px solid rgba(29, 60, 52, 0.14);
   color: var(--pine);
   display: grid;
   place-items: center;
@@ -1054,7 +1059,7 @@ ul, ol {
   font-family: var(--font-serif);
   font-size: 1.1rem;
   font-weight: 700;
-  color: rgba(224, 99, 54, 0.55);
+  color: rgba(194, 106, 61, 0.55);
 }
 
 /* Testimoni Card inside Dark Pine Section */
@@ -1078,13 +1083,13 @@ ul, ol {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  color: #f6b193;
+  color: #eab696;
   font-size: 0.85rem;
   font-weight: 700;
 }
 
 .testimonial-quote {
-  color: rgba(248, 250, 252, 0.92);
+  color: rgba(249, 247, 242, 0.92);
   font-size: 0.98rem;
   line-height: 1.72;
 }
@@ -1202,7 +1207,7 @@ ul, ol {
   inset-inline: 0;
   bottom: 0;
   padding: 0.7rem 0.8rem;
-  background: linear-gradient(180deg, transparent, rgba(9, 34, 41, 0.88));
+  background: linear-gradient(180deg, transparent, rgba(12, 28, 23, 0.88));
   color: #fff;
   font-size: 0.78rem;
   font-weight: 600;
@@ -1246,7 +1251,7 @@ ul, ol {
   position: fixed;
   inset: 0;
   z-index: 1200;
-  background-color: rgba(9, 34, 41, 0.93);
+  background-color: rgba(12, 28, 23, 0.93);
   backdrop-filter: blur(6px);
   display: none;
   align-items: center;
@@ -1503,7 +1508,7 @@ ul, ol {
 }
 
 .toc-card.is-open {
-  border-color: rgba(20, 69, 82, 0.3);
+  border-color: rgba(29, 60, 52, 0.3);
   box-shadow: var(--shadow-card);
 }
 
@@ -1514,7 +1519,7 @@ ul, ol {
   justify-content: space-between;
   gap: 0.85rem;
   padding: 1.05rem 1.25rem;
-  background: linear-gradient(135deg, rgba(225, 240, 244, 0.65) 0%, rgba(255, 255, 255, 0.95) 100%);
+  background: linear-gradient(135deg, rgba(230, 239, 233, 0.65) 0%, rgba(255, 255, 255, 0.95) 100%);
   border: none;
   border-bottom: 1px solid transparent;
   cursor: pointer;
@@ -1794,7 +1799,7 @@ ul, ol {
 }
 
 .pricing-table tr.is-highlighted td {
-  background-color: rgba(225, 240, 244, 0.45);
+  background-color: rgba(230, 239, 233, 0.45);
 }
 
 .pricing-table tr:last-child td {
@@ -1804,7 +1809,7 @@ ul, ol {
 /* Interactive Cost Estimator Box */
 .estimator-result {
   background-color: var(--pine-soft);
-  border: 1px solid rgba(20, 69, 82, 0.2);
+  border: 1px solid rgba(29, 60, 52, 0.2);
   border-radius: 0.85rem;
   padding: 1rem 1.1rem;
   display: flex;
@@ -1839,8 +1844,8 @@ ul, ol {
 }
 
 .wa-preview-box {
-  background-color: #eaf4f7;
-  border: 1px dashed rgba(20, 69, 82, 0.35);
+  background-color: #eef3ef;
+  border: 1px dashed rgba(29, 60, 52, 0.35);
   border-radius: 0.85rem;
   padding: 1rem 1.1rem;
   font-size: 0.86rem;
@@ -1941,7 +1946,7 @@ ul, ol {
 .form-textarea:focus {
   outline: none;
   border-color: var(--pine);
-  box-shadow: 0 0 0 3px rgba(20, 69, 82, 0.12);
+  box-shadow: 0 0 0 3px rgba(29, 60, 52, 0.12);
 }
 
 .form-textarea {
@@ -2112,7 +2117,7 @@ ul, ol {
   color: #0b2614;
   font-weight: 800;
   font-size: 0.9rem;
-  box-shadow: 0 10px 26px rgba(9, 34, 41, 0.28);
+  box-shadow: 0 10px 26px rgba(12, 28, 23, 0.28);
   transition: transform 0.18s ease, background-color 0.18s ease;
 }
 

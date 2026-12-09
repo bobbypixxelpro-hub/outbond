@@ -31,7 +31,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: '5 menit baca',
     author: 'Andi Kurniawan',
     authorRole: 'Lead Trainer Outbound Pujon',
-    image: '/images/paket/team-building.jpg',
+    image: '/images/paket/team-building.webp',
     imageAlt: 'Karyawan perusahaan bekerja sama dalam sesi outbound di hutan pinus Pujon',
     excerpt:
       'Agar anggaran gathering perusahaan tepat sasaran dan peserta pulang membawa energi baru, simak panduan memilih durasi, modul permainan, serta venue di Pujon.',
@@ -79,7 +79,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: '4 menit baca',
     author: 'Nadia Rahmawati',
     authorRole: 'Koordinator Program Wisata',
-    image: '/images/blog/wisata-pujon.jpg',
+    image: '/images/blog/wisata-pujon.webp',
     imageAlt: 'Panorama sawah terasering dan perbukitan hijau Pujon di pagi hari',
     excerpt:
       'Selain hutan pinus untuk outbound, Pujon menyimpan banyak spot wisata edukasi mulai dari peternakan sapi perah, kafe sawah, hingga petik sayur segar.',
@@ -115,7 +115,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: '4 menit baca',
     author: 'Andi Kurniawan',
     authorRole: 'Lead Trainer Outbound Pujon',
-    image: '/images/hero/hero-outbound-pujon.jpg',
+    image: '/images/hero/hero-outbound-pujon.webp',
     imageAlt: 'Peserta outbound mengenakan pakaian nyaman di area hijau Pujon',
     excerpt:
       'Suhu pagi di Pujon bisa mencapai 16–19°C. Pastikan peserta membawa perlengkapan yang tepat lewat checklist praktis sebelum keberangkatan.',
@@ -157,7 +157,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     readTime: '5 menit baca',
     author: 'Nadia Rahmawati',
     authorRole: 'Koordinator Program Wisata',
-    image: '/images/paket/outbound-pelajar.jpg',
+    image: '/images/paket/outbound-pelajar.webp',
     imageAlt: 'Siswa bekerja sama dalam pelatihan kepemimpinan di alam terbuka Pujon',
     excerpt:
       'Metode experiential learning di alam terbuka membantu siswa belajar mengambil keputusan, mendengar pendapat teman, dan membangun percaya diri lebih cepat.',
