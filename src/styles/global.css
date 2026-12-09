@@ -15,8 +15,8 @@
   --wa: #25d366;
   --wa-dark: #1da851;
 
-  --font-sans: 'DM Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: var(--font-sans);
 
   --radius-card: 1rem;
   --radius-lg: 1.25rem;
@@ -92,17 +92,18 @@ textarea {
 h1, h2, h3, h4, h5 {
   margin: 0;
   color: var(--pine-dark);
+  font-family: var(--font-sans);
   font-weight: 700;
-  line-height: 1.22;
-  letter-spacing: -0.015em;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
 }
 
 h1,
 .section-title,
 .page-title {
-  font-family: var(--font-serif);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.025em;
 }
 
 p {
@@ -730,14 +731,14 @@ ul, ol {
 }
 
 .hero-title {
-  font-size: clamp(2rem, 4.1vw, 3.15rem);
-  line-height: 1.12;
+  font-size: clamp(1.95rem, 3.8vw, 2.95rem);
+  line-height: 1.18;
   margin-bottom: 1rem;
 }
 
 .hero-title-accent {
-  color: var(--pine);
-  font-style: italic;
+  color: var(--pine-mid);
+  font-style: normal;
 }
 
 .hero-desc {
