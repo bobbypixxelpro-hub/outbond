@@ -16,22 +16,29 @@ export function getStaticPaths() {
 
 const { article } = Astro.props;
 const relatedPaket = getPaketBySlug(article.relatedPackageSlug);
-const relatedArticles = BLOG_ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 2);
+const relatedArticles = article.relatedSlugs?.length
+  ? BLOG_ARTICLES.filter((a) => article.relatedSlugs!.includes(a.slug)).slice(0, 2)
+  : BLOG_ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 2);
 const waDiscuss = buildWaLink(`Halo Outbound Pujon, saya baru membaca artikel "${article.title}" dan ingin konsultasi rencana acara.`);
 
 const tocItems = [
-  { id: 'ringkasan-artikel', label: 'Pendahuluan' },
+  ...(article.ringkasanInti?.length
+    ? [{ id: 'ringkasan-inti', label: 'Ringkasan Inti' }]
+    : [{ id: 'ringkasan-artikel', label: 'Pendahuluan' }]),
   ...article.sections
     .map((sec, idx) => (sec.heading ? { id: `bagian-${idx + 1}`, label: sec.heading } : null))
     .filter((item): item is { id: string; label: string } => item !== null),
   { id: 'faq-artikel', label: 'Pertanyaan Umum (FAQ)' },
 ];
 
+const pageTitle = article.metaTitle || `${article.title} — Blog Outbound Pujon`;
+const pageDesc = article.metaDescription || article.excerpt;
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Article',
   headline: article.title,
-  description: article.excerpt,
+  description: pageDesc,
   image: new URL(article.image, SITE.domain).toString(),
   datePublished: article.publishedIso,
   author: {
@@ -46,8 +53,8 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title={`${article.title} — Blog Outbound Pujon`}
-  description={article.excerpt}
+  title={pageTitle}
+  description={pageDesc}
   image={article.image}
   jsonLd={jsonLd}
 >
@@ -74,6 +81,17 @@ const jsonLd = {
           </div>
 
           <div class="detail-box article-prose">
+            {article.ringkasanInti && article.ringkasanInti.length > 0 && (
+              <section id="ringkasan-inti" class="article-tip" style="margin-bottom: 0.25rem;">
+                <strong style="display: block; margin-bottom: 0.5rem;">Ringkasan Inti</strong>
+                <ul style="padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem;">
+                  {article.ringkasanInti.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
             {article.sections.map((sec, idx) => (
               <section
                 id={sec.heading ? `bagian-${idx + 1}` : idx === 0 ? 'ringkasan-artikel' : undefined}
@@ -83,12 +101,59 @@ const jsonLd = {
                 {sec.paragraphs.map((p) => (
                   <p>{p}</p>
                 ))}
+                {sec.table && (
+                  <div class="table-wrap">
+                    <table class="pricing-table">
+                      <thead>
+                        <tr>
+                          {sec.table.headers.map((h) => (
+                            <th>{h}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {sec.table.rows.map((row) => (
+                          <tr>
+                            {row.map((cell, cellIdx) => (
+                              <td>{cellIdx === 0 ? <strong>{cell}</strong> : cell}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
                 {sec.bullets && (
                   <ul>
                     {sec.bullets.map((b) => (
                       <li>{b}</li>
                     ))}
                   </ul>
+                )}
+                {sec.numberedList && (
+                  <ol style="padding-left: 1.35rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                    {sec.numberedList.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ol>
+                )}
+                {sec.waTemplate && (
+                  <div class="wa-preview-box">{sec.waTemplate}</div>
+                )}
+                {sec.image && (
+                  <figure style="margin: 0.35rem 0;">
+                    <div class="article-cover" style="aspect-ratio: 4 / 3;">
+                      <img src={sec.image.src} alt={sec.image.alt} loading="lazy" decoding="async" />
+                    </div>
+                  </figure>
+                )}
+                {sec.relatedLink && (
+                  <p>
+                    <a href={sec.relatedLink.href} class="blog-read-link">
+                      <span>{sec.relatedLink.label}</span>
+                      <Icons name="arrow-right" size={15} />
+                    </a>
+                  </p>
                 )}
                 {sec.tip && (
                   <div class="article-tip">
@@ -97,6 +162,12 @@ const jsonLd = {
                 )}
               </section>
             ))}
+
+            {article.sourceBasis && (
+              <p class="text-muted" style="font-size: 0.86rem; padding-top: 0.75rem; border-top: 1px dashed var(--sand-line);">
+                <strong>Sumber &amp; Pembaruan:</strong> {article.sourceBasis}
+              </p>
+            )}
           </div>
 
           <div class="cta-minimal">
@@ -156,7 +227,7 @@ const jsonLd = {
                     {tocItems.map((item, idx) => (
                       <li>
                         <a href={`#${item.id}`} class="toc-link">
-                          <span class="toc-num">0{idx + 1}</span>
+                          <span class="toc-num">{idx + 1 < 10 ? `0${idx + 1}` : idx + 1}</span>
                           <span>{item.label}</span>
                         </a>
                       </li>
