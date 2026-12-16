@@ -23,7 +23,7 @@ const waDiscuss = buildWaLink(`Halo Outbound Pujon, saya baru membaca artikel "$
 
 const tocItems = [
   ...(article.ringkasanInti?.length
-    ? [{ id: 'ringkasan-inti', label: 'Ringkasan Inti' }]
+    ? [{ id: 'ringkasan-inti', label: 'Poin Utama' }]
     : [{ id: 'ringkasan-artikel', label: 'Pendahuluan' }]),
   ...article.sections
     .map((sec, idx) => (sec.heading ? { id: `bagian-${idx + 1}`, label: sec.heading } : null))
@@ -83,7 +83,6 @@ const jsonLd = {
           <div class="detail-box article-prose">
             {article.ringkasanInti && article.ringkasanInti.length > 0 && (
               <section id="ringkasan-inti" class="article-tip" style="margin-bottom: 0.25rem;">
-                <strong style="display: block; margin-bottom: 0.5rem;">Ringkasan Inti</strong>
                 <ul style="padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem;">
                   {article.ringkasanInti.map((point) => (
                     <li>{point}</li>

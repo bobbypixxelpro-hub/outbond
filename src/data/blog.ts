@@ -39,7 +39,7 @@ export interface BlogArticle {
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
     slug: 'paket-outbound-pujon',
-    title: 'Paket Outbound Pujon untuk Tim, Sekolah, dan Keluarga: Panduan Memilih Tanpa Salah Budget',
+    title: 'Paket Outbound Pujon untuk Tim Sekolah dan Keluarga',
     metaTitle: 'Paket Outbound Pujon untuk Tim, Sekolah dan Keluarga',
     metaDescription:
       'Paket outbound Pujon untuk tim, sekolah, mahasiswa, dan keluarga. Bandingkan 6 pilihan paket, durasi, dan budget, lalu booking mudah via WhatsApp sekarang.',
@@ -203,7 +203,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         ],
       },
       {
-        heading: 'Kesimpulan Praktis',
+        heading: 'Kesimpulan',
         paragraphs: [
           'Paket outbound Pujon tersedia dalam enam pilihan untuk kebutuhan yang berbeda, mulai dari Fun Games yang ringan sampai Camping dan Api Unggun yang lebih imersif. Pelajar dan mahasiswa dapat memulai dari Outbound Pelajar atau Fun Games, perusahaan dapat membandingkan Team Building dan Gathering Perusahaan, sedangkan keluarga dapat memilih Family Gathering atau camping sesuai waktu yang tersedia.',
           'Langkah berikutnya sederhana. Tentukan tujuan acara, hitung peserta, tetapkan kisaran budget, lalu minta penawaran tertulis melalui WhatsApp resmi Outbound Pujon. Dengan cara tersebut, rombongan tidak hanya mendapatkan harga, tetapi juga kepastian fasilitas, rundown, dan ketentuan acara sebelum berangkat ke Pujon.',
@@ -213,7 +213,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: 'harga-paket-outbound-pujon',
-    title: 'Harga Paket Outbound Pujon 2026: Mulai Rp125 Ribu, Ini Rincian 6 Pilihan untuk Rombonganmu',
+    title: 'Harga Paket Outbound Pujon 2026 Mulai Rp125 Ribu',
     metaTitle: 'Harga Paket Outbound Pujon 2026 Mulai Rp125 Ribu',
     metaDescription:
       'Harga paket outbound Pujon mulai Rp125.000 per peserta. Lihat rincian 6 paket, durasi, kapasitas, dan cara menghitung total budget rombongan Anda sekarang.',
@@ -332,7 +332,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         },
       },
       {
-        heading: 'Kesimpulan Praktis',
+        heading: 'Kesimpulan',
         paragraphs: [
           'Harga paket outbound Pujon mulai dari Rp125.000 per peserta dan naik sesuai durasi serta fokus kegiatan. Cara paling aman menyusun budget adalah menghitung biaya dasar, menambahkan kebutuhan pendukung, lalu meminta penawaran tertulis melalui WhatsApp resmi. Dengan langkah tersebut, panitia dapat memilih paket yang hemat tanpa mengorbankan tujuan acara.',
         ],
@@ -341,7 +341,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: 'paket-outbound-pelajar-pujon',
-    title: 'Paket Outbound Pelajar Pujon yang Bikin Siswa Kompak: Panduan Seru untuk Guru dan Mahasiswa',
+    title: 'Paket Outbound Pelajar Pujon untuk Siswa dan Mahasiswa',
     metaTitle: 'Paket Outbound Pelajar Pujon untuk Siswa dan Mahasiswa',
     metaDescription:
       'Paket outbound pelajar Pujon untuk siswa dan mahasiswa di Malang Raya. Pelajari manfaat, rundown 3-4 jam, harga, tips guru, dan cara booking via WhatsApp.',
@@ -452,7 +452,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         },
       },
       {
-        heading: 'Kesimpulan Praktis',
+        heading: 'Kesimpulan',
         paragraphs: [
           'Paket outbound pelajar Pujon cocok untuk sekolah dan organisasi mahasiswa yang ingin belajar kerja sama melalui pengalaman langsung. Dengan harga tercantum Rp135.000 per peserta, durasi 3-4 jam, dan kapasitas 25-400 peserta, panitia dapat menyusun budget awal dengan jelas. Kunci keberhasilannya adalah tujuan pembelajaran yang spesifik, persiapan pendamping yang matang, dan konfirmasi tertulis melalui WhatsApp sebelum hari acara.',
         ],
@@ -461,7 +461,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: 'paket-team-building-pujon',
-    title: 'Paket Team Building Pujon untuk Perusahaan: Cara Bikin Tim Solid Tanpa Acara yang Membosankan',
+    title: 'Paket Team Building Pujon untuk Perusahaan dan Tim Kerja',
     metaTitle: 'Paket Team Building Pujon untuk Perusahaan dan Tim Kerja',
     metaDescription:
       'Paket team building Pujon untuk perusahaan yang ingin tim lebih solid dan kompak. Bandingkan durasi, harga, rundown, dan cara booking gathering via WhatsApp.',
@@ -582,7 +582,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         },
       },
       {
-        heading: 'Kesimpulan Praktis',
+        heading: 'Kesimpulan',
         paragraphs: [
           'Paket team building Pujon cocok untuk perusahaan yang ingin memperkuat kolaborasi melalui pengalaman bersama yang terstruktur dan menyenangkan. Team Building berdurasi 3-4 jam tepat untuk fokus kolaborasi, sedangkan Gathering Perusahaan berdurasi 4-6 jam tepat untuk outing kantor yang lebih besar dan meriah. Tentukan tujuan tim, hitung budget secara menyeluruh, lalu minta penawaran tertulis melalui WhatsApp agar acara perusahaan berjalan rapi sejak tahap perencanaan.',
         ],
@@ -591,7 +591,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: 'tips-memilih-paket-team-building-pujon',
-    title: '7 Tips Memilih Paket Team Building di Pujon untuk Gathering Perusahaan',
+    title: '7 Tips Memilih Paket Team Building di Pujon',
     category: 'Tips Outbound',
     publishedAt: '3 Desember 2026',
     publishedIso: '2026-12-03',
@@ -639,7 +639,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: 'rekomendasi-wisata-edukasi-pujon-malang',
-    title: '5 Aktivitas Wisata Edukasi & Alam Terbaik di Sekitar Pujon Malang',
+    title: '5 Aktivitas Wisata Edukasi dan Alam di Pujon Malang',
     category: 'Wisata Pujon',
     publishedAt: '28 November 2026',
     publishedIso: '2026-11-28',
@@ -675,7 +675,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: 'persiapan-outbound-dataran-tinggi-pujon',
-    title: 'Checklist Persiapan Outbound di Dataran Tinggi Pujon agar Tetap Nyaman',
+    title: 'Checklist Persiapan Outbound di Dataran Tinggi Pujon',
     category: 'Panduan Event',
     publishedAt: '19 November 2026',
     publishedIso: '2026-11-19',
@@ -717,7 +717,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   },
   {
     slug: 'manfaat-outbound-untuk-pelajar-dan-mahasiswa',
-    title: 'Mengapa Outbound di Hutan Pinus Efektif Melatih Kepemimpinan Pelajar?',
+    title: 'Manfaat Outbound di Hutan Pinus untuk Pelajar',
     category: 'Tips Outbound',
     publishedAt: '10 November 2026',
     publishedIso: '2026-11-10',
