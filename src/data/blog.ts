@@ -11,6 +11,7 @@ export interface BlogSection {
   table?: BlogTable;
   waTemplate?: string;
   image?: { src: string; alt: string };
+  bacaJuga?: { label: string; href: string };
   relatedLink?: { label: string; href: string };
   tip?: string;
 }
@@ -20,6 +21,7 @@ export interface BlogArticle {
   title: string;
   metaTitle?: string;
   metaDescription?: string;
+  keywords?: string;
   category: 'Tips Outbound' | 'Wisata Pujon' | 'Panduan Event';
   publishedAt: string;
   publishedIso: string;
@@ -37,6 +39,530 @@ export interface BlogArticle {
 }
 
 export const BLOG_ARTICLES: BlogArticle[] = [
+  {
+    slug: 'paket-outbound-pujon-untuk-perusahaan',
+    title: 'Paket Outbound Pujon untuk Perusahaan dan Instansi',
+    metaTitle: 'Paket Outbound Pujon untuk Perusahaan dan Instansi',
+    metaDescription:
+      'Paket outbound Pujon untuk perusahaan dan instansi, mulai Fun Games sampai Gathering Perusahaan. Bandingkan harga, durasi, kapasitas, lalu booking via WhatsApp.',
+    keywords: 'paket outbound pujon untuk perusahaan gathering team building outing kantor instansi hrd malang',
+    category: 'Panduan Event',
+    publishedAt: '17 Desember 2026',
+    publishedIso: '2026-12-17',
+    readTime: '9 menit baca',
+    author: 'Tim Outbound Pujon',
+    authorRole: 'Ditinjau oleh Tim Outbound Pujon',
+    image: '/images/paket/gathering-perusahaan.webp',
+    imageAlt: 'Karyawan mengikuti paket outbound Pujon untuk perusahaan dengan tantangan kelompok di area terbuka',
+    excerpt:
+      'Paket outbound Pujon untuk perusahaan adalah kegiatan luar ruang terstruktur bagi karyawan dan instansi untuk memperkuat komunikasi, kekompakan, dan semangat kerja sama tim.',
+    ringkasanInti: [
+      'Pilihan paling relevan untuk perusahaan adalah Fun Games, Team Building, Gathering Perusahaan, dan Camping dan Api Unggun.',
+      'Harga tercantum pada 16 Desember 2026 mulai Rp125.000 per peserta untuk Fun Games sampai Rp350.000 per peserta untuk camping satu malam.',
+      'Team Building berdurasi 3-4 jam untuk 20-300 peserta, sedangkan Gathering Perusahaan berdurasi 4-6 jam untuk 30-500 peserta.',
+      'Paket yang tepat ditentukan oleh tujuan acara, jumlah karyawan, durasi yang tersedia, dan total budget perusahaan.',
+      'Booking melalui WhatsApp sebaiknya mencantumkan tanggal, jumlah peserta, asal perusahaan, tujuan acara, dan paket yang diminati.',
+    ],
+    sourceBasis:
+      'Halaman Paket Outbound Pujon yang diakses 16 Desember 2026 dan data wisata Kecamatan Pujon dari Pemerintah Kabupaten Malang.',
+    relatedPackageSlug: 'gathering-perusahaan',
+    relatedSlugs: [
+      'harga-outbound-perusahaan-pujon',
+      'checklist-outbound-perusahaan-pujon',
+      'tips-memilih-vendor-outbound-perusahaan',
+    ],
+    sections: [
+      {
+        paragraphs: [
+          'Paket outbound Pujon untuk perusahaan adalah kegiatan luar ruang terstruktur bagi karyawan dan instansi untuk memperkuat komunikasi, kekompakan, dan semangat kerja sama tim.',
+        ],
+      },
+      {
+        heading: 'Mengapa Perusahaan Memilih Outbound di Pujon?',
+        paragraphs: [
+          'Perusahaan memilih outbound di Pujon karena udara dataran tinggi yang sejuk, suasana alam Kabupaten Malang, dan format kegiatan kelompok membantu karyawan berinteraksi di luar rutinitas kantor.',
+          'Di kantor, karyawan berinteraksi melalui struktur jabatan, target, rapat, dan tenggat waktu. Pola tersebut dapat membuat komunikasi antar divisi menjadi kaku, terutama bagi karyawan baru atau tim yang jarang bekerja bersama. Outbound memberi konteks yang berbeda. Karyawan harus menyelesaikan tantangan bersama, mendengarkan instruksi, membagi peran, dan mengambil keputusan dalam waktu terbatas.',
+          'Pengalaman tersebut memperlihatkan pola kerja yang sering tidak terlihat dalam rapat formal. Perusahaan dapat melihat siapa yang berani memimpin, siapa yang pandai mengatur strategi, siapa yang membutuhkan dorongan untuk berbicara, dan bagaimana kelompok menangani perbedaan pendapat.',
+          'Pujon berada di Kabupaten Malang, Jawa Timur. Data Pemerintah Kabupaten Malang mencatat Kecamatan Pujon memiliki 39 tempat wisata lokal pada periode pendataan 2019, terdiri dari 12 obyek wisata alam, 11 obyek wisata buatan, 6 obyek wisata edukasi, dan 10 obyek wisata budaya. Konteks wisata tersebut membuat Pujon relevan untuk outing perusahaan dari Kota Malang, Kota Batu, dan wilayah Malang Raya.',
+        ],
+        image: {
+          src: '/images/paket/team-building.webp',
+          alt: 'Peserta instansi mengikuti kegiatan outbound perusahaan di Pujon Kabupaten Malang',
+        },
+      },
+      {
+        heading: 'Paket Outbound Pujon Apa Saja yang Cocok untuk Perusahaan?',
+        paragraphs: [
+          'Paket outbound Pujon untuk perusahaan yang paling relevan adalah Fun Games, Team Building, Gathering Perusahaan, serta Camping dan Api Unggun sesuai durasi acara. Berdasarkan halaman paket yang diakses pada 16 Desember 2026, pilihan yang dapat dipertimbangkan HRD adalah sebagai berikut.',
+        ],
+        table: {
+          headers: ['Paket', 'Harga Tercantum', 'Durasi', 'Kapasitas', 'Kebutuhan Perusahaan'],
+          rows: [
+            ['Fun Games Pujon', 'Rp125.000 per peserta', '2-3 jam', '20-500 peserta', 'Ice breaking dan acara santai'],
+            ['Team Building Pujon', 'Rp175.000 per peserta', '3-4 jam', '20-300 peserta', 'Kolaborasi dan komunikasi tim'],
+            ['Gathering Perusahaan', 'Rp200.000 per peserta', '4-6 jam', '30-500 peserta', 'Outing kantor dan employee gathering'],
+            ['Camping dan Api Unggun', 'Rp350.000 per peserta', '1 malam, 2 hari', '20-150 peserta', 'Makrab dan kebersamaan lebih lama'],
+          ],
+        },
+      },
+      {
+        heading: 'Kapan Perusahaan Cukup Memilih Fun Games?',
+        paragraphs: [
+          'Perusahaan cukup memilih Fun Games apabila tujuan acara hanya mencairkan suasana, membuka gathering, atau memberi hiburan ringan selama 2 sampai 3 jam.',
+          'Fun Games cocok untuk acara yang sudah memiliki agenda utama lain, misalnya rapat kerja, pelatihan, atau perayaan perusahaan. Fokusnya adalah energi, tawa, dan interaksi antar karyawan. Jika perusahaan mengharapkan perubahan pola komunikasi atau pembelajaran kepemimpinan yang lebih dalam, paket dengan fasilitasi dan refleksi yang lebih kuat akan lebih tepat.',
+        ],
+      },
+      {
+        heading: 'Kapan Team Building Lebih Tepat daripada Gathering?',
+        paragraphs: [
+          'Team Building lebih tepat untuk fokus kolaborasi 3 sampai 4 jam, sedangkan Gathering Perusahaan lebih tepat untuk outing besar 4 sampai 6 jam.',
+          'Team Building sesuai untuk divisi, departemen, tim proyek, dan perusahaan menengah yang ingin memperbaiki komunikasi. Gathering Perusahaan sesuai untuk employee gathering, anniversary, apresiasi karyawan, dan acara yang membutuhkan sambutan, makan bersama, hiburan, serta pembagian penghargaan.',
+        ],
+      },
+      {
+        heading: 'Apakah Camping Cocok untuk Acara Perusahaan?',
+        paragraphs: [
+          'Camping dan Api Unggun cocok untuk perusahaan yang ingin kebersamaan lebih lama, refleksi malam hari, dan pengalaman menginap bagi 20 sampai 150 peserta.',
+          'Paket camping memberi waktu yang tidak tersedia pada acara setengah hari. Karyawan dapat berbincang lebih santai, mengikuti malam keakraban, dan membangun kedekatan personal. Di sisi lain, camping menuntut persiapan lebih matang termasuk perlengkapan tidur, pakaian hangat, obat pribadi, dan rencana cadangan saat hujan.',
+        ],
+      },
+      {
+        heading: 'Bagaimana Cara Memilih Paket Sesuai Budget Perusahaan?',
+        paragraphs: [
+          'Cara memilih paket outbound perusahaan sesuai budget adalah menentukan tujuan, jumlah peserta, durasi, fasilitas wajib, lalu membandingkan total biaya acara. Gunakan urutan keputusan berikut agar rekomendasi kepada manajemen lebih mudah dipertanggungjawabkan:',
+        ],
+        numberedList: [
+          'Tentukan satu tujuan utama, misalnya komunikasi antar divisi, apresiasi karyawan, atau penyambutan karyawan baru.',
+          'Hitung jumlah peserta realistis berdasarkan konfirmasi kehadiran, bukan jumlah seluruh karyawan.',
+          'Pilih durasi yang sesuai dengan waktu perjalanan dan energi peserta.',
+          'Pisahkan fasilitas wajib dan fasilitas tambahan, lalu tanyakan fasilitas yang sudah termasuk dalam harga.',
+          'Bandingkan total biaya dan sisakan dana cadangan untuk perubahan peserta atau cuaca.',
+          'Minta penawaran tertulis melalui WhatsApp agar harga, fasilitas, dan ketentuan tercatat jelas.',
+        ],
+        bacaJuga: {
+          label: 'Harga Outbound Perusahaan di Pujon Mulai Rp125 Ribu: Panduan HRD Menghitung Budget',
+          href: '/blog/harga-outbound-perusahaan-pujon',
+        },
+      },
+      {
+        heading: 'Tujuan Acara Apa yang Perlu Ditentukan HRD?',
+        paragraphs: [
+          'HRD perlu menentukan tujuan acara yang spesifik agar fasilitator dapat memilih permainan, pembagian kelompok, dan refleksi yang relevan untuk karyawan.',
+          'Tujuan yang berguna misalnya melatih komunikasi antar divisi, mendorong karyawan baru berani berkontribusi, memperbaiki koordinasi tim proyek, atau mengapresiasi pencapaian perusahaan. Setelah tujuan ditentukan, tentukan indikator sederhana seperti peserta lintas divisi tercampur, pemimpin bergilir, dan kesepakatan perilaku kerja.',
+        ],
+      },
+      {
+        heading: 'Kesalahan Apa yang Sering Terjadi pada Outing Kantor?',
+        paragraphs: [
+          'Kesalahan outing kantor yang sering terjadi adalah tujuan tidak jelas, rundown terlalu padat, permainan tidak inklusif, dan ketentuan biaya tidak diperiksa sebelum pembayaran.',
+          'Rundown yang dipenuhi sambutan panjang akan terasa seperti rapat di luar ruangan, sedangkan acara tanpa struktur membuat peserta kehilangan momentum. Permainan juga harus inklusif dengan peran beragam agar semua karyawan dapat berkontribusi tanpa terkendala fisik.',
+        ],
+        bacaJuga: {
+          label: 'Checklist Outbound Perusahaan di Pujon untuk HRD agar Outing Kantor Rapi',
+          href: '/blog/checklist-outbound-perusahaan-pujon',
+        },
+      },
+      {
+        heading: 'Bagaimana Cara Booking Outbound Perusahaan via WhatsApp?',
+        paragraphs: [
+          'Cara booking outbound perusahaan via WhatsApp adalah mengirim nama perusahaan, tanggal acara, jumlah karyawan, tujuan kegiatan, dan paket pilihan untuk meminta penawaran:',
+        ],
+        waTemplate:
+          'Halo admin Outbound Pujon, kami dari [nama perusahaan atau instansi] berencana mengadakan outbound pada [tanggal] untuk [jumlah] peserta.\nTujuan acara kami adalah [komunikasi antar divisi, gathering tahunan, apresiasi karyawan, atau tujuan lain]. Kami tertarik dengan paket [nama paket].\nMohon info ketersediaan, harga final, fasilitas termasuk, contoh rundown, dan ketentuan booking. Terima kasih.',
+        bacaJuga: {
+          label: 'Tips Memilih Vendor Outbound Perusahaan agar HRD Tidak Salah Booking',
+          href: '/blog/tips-memilih-vendor-outbound-perusahaan',
+        },
+      },
+      {
+        heading: 'Kesimpulan',
+        paragraphs: [
+          'Paket outbound Pujon untuk perusahaan tersedia dalam pilihan Fun Games, Team Building, Gathering Perusahaan, dan Camping dan Api Unggun. Langkah berikutnya adalah menentukan tujuan yang spesifik, menghitung peserta realistis, lalu meminta penawaran tertulis melalui WhatsApp resmi Outbound Pujon.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'harga-outbound-perusahaan-pujon',
+    title: 'Harga Outbound Perusahaan di Pujon Mulai Rp125 Ribu',
+    metaTitle: 'Harga Outbound Perusahaan di Pujon Mulai Rp125 Ribu',
+    metaDescription:
+      'Harga outbound perusahaan di Pujon mulai Rp125.000 per karyawan. Bandingkan Fun Games, Team Building, Gathering, dan camping untuk budget HRD Anda sekarang.',
+    keywords: 'harga outbound perusahaan pujon budget outing kantor team building gathering karyawan',
+    category: 'Panduan Event',
+    publishedAt: '17 Desember 2026',
+    publishedIso: '2026-12-17',
+    readTime: '7 menit baca',
+    author: 'Tim Outbound Pujon',
+    authorRole: 'Ditinjau oleh Tim Outbound Pujon',
+    image: '/images/hero/hero-outbound-pujon.webp',
+    imageAlt: 'HRD membandingkan harga outbound perusahaan Pujon untuk menyusun budget outing kantor',
+    excerpt:
+      'Harga outbound perusahaan Pujon mulai Rp125.000 per peserta untuk Fun Games dan mencapai Rp350.000 per peserta untuk camping satu malam.',
+    ringkasanInti: [
+      'Harga tercantum pada 16 Desember 2026 adalah Fun Games Rp125.000, Team Building Rp175.000, Gathering Perusahaan Rp200.000, dan Camping Rp350.000 per peserta.',
+      'Estimasi dasar 100 karyawan berkisar dari Rp12.500.000 sampai Rp35.000.000, tergantung paket yang dipilih.',
+      'Total budget perusahaan juga dipengaruhi transportasi, konsumsi, dokumentasi, hadiah, dan fasilitas tambahan.',
+      'Harga final perlu dikonfirmasi melalui WhatsApp karena tanggal, jumlah peserta, dan fasilitas termasuk dapat memengaruhi penawaran.',
+      'Paket termurah tepat untuk ice breaking, sedangkan paket berdurasi lebih panjang tepat untuk gathering dan kebersamaan yang lebih dalam.',
+    ],
+    sourceBasis: 'Halaman Paket Outbound Pujon yang diakses 16 Desember 2026.',
+    relatedPackageSlug: 'team-building-pujon',
+    relatedSlugs: [
+      'paket-outbound-pujon-untuk-perusahaan',
+      'checklist-outbound-perusahaan-pujon',
+      'tips-memilih-vendor-outbound-perusahaan',
+    ],
+    sections: [
+      {
+        paragraphs: [
+          'Harga outbound perusahaan Pujon mulai Rp125.000 per peserta untuk Fun Games dan mencapai Rp350.000 per peserta untuk camping satu malam.',
+        ],
+      },
+      {
+        heading: 'Berapa Harga Outbound Perusahaan di Pujon per Karyawan?',
+        paragraphs: [
+          'Harga outbound perusahaan di Pujon berkisar Rp125.000 sampai Rp350.000 per karyawan, tergantung paket, durasi, kapasitas, dan fasilitas yang termasuk. Berikut rincian harga yang tercantum pada halaman paket Outbound Pujon saat diakses 16 Desember 2026.',
+        ],
+        table: {
+          headers: ['Paket', 'Harga per Peserta', 'Durasi', 'Kapasitas'],
+          rows: [
+            ['Fun Games Pujon', 'Rp125.000', '2-3 jam', '20-500 peserta'],
+            ['Team Building Pujon', 'Rp175.000', '3-4 jam', '20-300 peserta'],
+            ['Gathering Perusahaan', 'Rp200.000', '4-6 jam', '30-500 peserta'],
+            ['Camping dan Api Unggun', 'Rp350.000', '1 malam, 2 hari', '20-150 peserta'],
+          ],
+        },
+        image: {
+          src: '/images/blog/wisata-pujon.webp',
+          alt: 'Panitia menghitung budget harga outbound perusahaan Pujon berdasarkan jumlah karyawan',
+        },
+      },
+      {
+        heading: 'Berapa Budget Outing Kantor untuk 50 dan 100 Karyawan?',
+        paragraphs: [
+          'Budget dasar outing kantor dihitung dari harga per peserta dikalikan jumlah karyawan, sebelum transportasi, konsumsi, dokumentasi, dan biaya tambahan lain.',
+        ],
+        table: {
+          headers: ['Paket', 'Estimasi 50 Peserta', 'Estimasi 100 Peserta'],
+          rows: [
+            ['Fun Games', 'Rp6.250.000', 'Rp12.500.000'],
+            ['Team Building', 'Rp8.750.000', 'Rp17.500.000'],
+            ['Gathering Perusahaan', 'Rp10.000.000', 'Rp20.000.000'],
+            ['Camping dan Api Unggun', 'Rp17.500.000', 'Rp35.000.000'],
+          ],
+        },
+        tip: 'HRD sebaiknya menyiapkan dua skenario proposal kepada manajemen: skenario hemat (paket dan fasilitas inti) dan skenario ideal (termasuk transportasi, konsumsi, dokumentasi, kaos, dan doorprize).',
+      },
+      {
+        heading: 'Biaya Apa Saja yang Mungkin Belum Termasuk Harga?',
+        paragraphs: [
+          'Biaya yang mungkin belum termasuk harga outbound perusahaan meliputi transportasi, konsumsi, dokumentasi, sound system, kaos, hadiah, banner, dan kebutuhan khusus peserta. HRD perlu menanyakan secara rinci mana fasilitas yang sudah termasuk dan mana yang berbayar terpisah.',
+        ],
+      },
+      {
+        heading: 'Bagaimana Cara Membandingkan Harga Antar Paket?',
+        paragraphs: [
+          'Cara membandingkan harga outbound perusahaan adalah menilai durasi, tujuan kegiatan, kapasitas, fasilitas termasuk, dan total biaya—bukan hanya angka per karyawan. Fun Games tepat untuk ice breaking 2-3 jam, Team Building tepat untuk kolaborasi 3-4 jam, Gathering Perusahaan tepat untuk agenda outing 4-6 jam, dan Camping tepat untuk menginap.',
+        ],
+        bacaJuga: {
+          label: 'Panduan lengkap Paket Outbound Pujon untuk Perusahaan dan Instansi',
+          href: '/blog/paket-outbound-pujon-untuk-perusahaan',
+        },
+      },
+      {
+        heading: 'Pertanyaan Apa yang Harus Diajukan Sebelum Membayar?',
+        paragraphs: [
+          'Sebelum membayar, HRD perlu menanyakan harga final, fasilitas termasuk, biaya tambahan, jumlah fasilitator, ketentuan cuaca, perubahan tanggal, uang muka, dan pelunasan:',
+        ],
+        bullets: [
+          'Apakah harga per peserta masih berlaku untuk tanggal dan jumlah karyawan kami?',
+          'Fasilitas apa saja yang sudah termasuk dalam harga paket?',
+          'Apakah konsumsi, air mineral, dokumentasi, dan sound system termasuk?',
+          'Berapa jumlah fasilitator untuk rombongan perusahaan kami?',
+          'Bagaimana ketentuan jika jumlah peserta berubah mendekati hari acara?',
+          'Bagaimana kebijakan perubahan tanggal, pembatalan, dan cuaca buruk?',
+          'Berapa uang muka dan kapan pelunasan harus dilakukan?',
+          'Apakah perusahaan menerima invoice atau dokumen administrasi yang dibutuhkan?',
+        ],
+      },
+      {
+        heading: 'Apakah Harga Outbound Perusahaan Bisa Berubah?',
+        paragraphs: [
+          'Harga outbound perusahaan dapat berubah mengikuti tanggal acara, jumlah peserta, fasilitas tambahan, kebutuhan khusus perusahaan, dan kebijakan penyedia saat booking. Jika membutuhkan angka untuk proposal jauh hari, mintalah masa berlaku penawaran secara tertulis.',
+        ],
+        bacaJuga: {
+          label: 'Checklist Outbound Perusahaan di Pujon untuk HRD Sebelum Hari Acara',
+          href: '/blog/checklist-outbound-perusahaan-pujon',
+        },
+      },
+      {
+        heading: 'Kesimpulan',
+        paragraphs: [
+          'Harga outbound perusahaan Pujon mulai dari Rp125.000 per peserta dan naik sesuai durasi serta pengalaman kegiatan. HRD dapat menyusun budget dengan mengalikan harga per peserta, menambahkan biaya pendukung, lalu meminta penawaran tertulis melalui WhatsApp.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'checklist-outbound-perusahaan-pujon',
+    title: 'Checklist Outbound Perusahaan di Pujon untuk HRD',
+    metaTitle: 'Checklist Outbound Perusahaan di Pujon untuk HRD',
+    metaDescription:
+      'Checklist outbound perusahaan di Pujon untuk HRD dan panitia, dari tujuan, peserta, budget, rundown, transportasi, sampai booking via WhatsApp yang rapi.',
+    keywords: 'checklist outbound perusahaan pujon persiapan outing kantor rundown panitia gathering hrd',
+    category: 'Panduan Event',
+    publishedAt: '17 Desember 2026',
+    publishedIso: '2026-12-17',
+    readTime: '7 menit baca',
+    author: 'Tim Outbound Pujon',
+    authorRole: 'Ditinjau oleh Tim Outbound Pujon',
+    image: '/images/paket/fun-games.webp',
+    imageAlt: 'HRD memeriksa checklist outbound perusahaan Pujon sebelum outing kantor dimulai',
+    excerpt:
+      'Checklist outbound perusahaan Pujon membantu HRD menyiapkan tujuan, peserta, budget, rundown, transportasi, konsumsi, dan komunikasi karyawan sebelum hari acara.',
+    ringkasanInti: [
+      'Persiapan outbound perusahaan dimulai dari tujuan acara, jumlah peserta realistis, tanggal, dan persetujuan budget.',
+      'Team Building berdurasi 3-4 jam, sedangkan Gathering Perusahaan berdurasi 4-6 jam berdasarkan halaman paket 16 Desember 2026.',
+      'HRD perlu mendata kebutuhan khusus peserta, mengatur transportasi, dan memastikan fasilitas yang termasuk dalam harga.',
+      'Rundown yang baik memberi ruang untuk pembukaan, permainan inti, istirahat, refleksi, makan bersama, dan penutup.',
+      'Komunikasi kepada karyawan harus jelas mengenai titik kumpul, pakaian, perlengkapan, dan kontak panitia.',
+    ],
+    sourceBasis: 'Halaman Paket Outbound Pujon yang diakses 16 Desember 2026 dan praktik umum pengelolaan acara perusahaan.',
+    relatedPackageSlug: 'team-building-pujon',
+    relatedSlugs: [
+      'paket-outbound-pujon-untuk-perusahaan',
+      'harga-outbound-perusahaan-pujon',
+      'tips-memilih-vendor-outbound-perusahaan',
+    ],
+    sections: [
+      {
+        paragraphs: [
+          'Checklist outbound perusahaan Pujon membantu HRD menyiapkan tujuan, peserta, budget, rundown, transportasi, konsumsi, dan komunikasi karyawan sebelum hari acara.',
+        ],
+      },
+      {
+        heading: 'Mengapa HRD Membutuhkan Checklist Outbound Perusahaan?',
+        paragraphs: [
+          'HRD membutuhkan checklist outbound perusahaan karena outing kantor melibatkan banyak peserta, budget, transportasi, konsumsi, dan koordinasi dengan penyedia kegiatan. Checklist membantu panitia membagi tugas dan memeriksa kesiapan secara bertahap agar tidak ada detail penting yang terlewat.',
+        ],
+        image: {
+          src: '/images/paket/team-building.webp',
+          alt: 'Panitia menyiapkan rundown dan perlengkapan outbound perusahaan di Pujon',
+        },
+      },
+      {
+        heading: 'Apa Checklist Sebelum Booking Outbound Perusahaan?',
+        paragraphs: [
+          'Checklist sebelum booking outbound perusahaan meliputi tujuan acara, tanggal alternatif, jumlah peserta, budget, pilihan paket, dan kebutuhan administrasi perusahaan:',
+        ],
+        bullets: [
+          'Tentukan tujuan utama acara, misalnya komunikasi antar divisi atau apresiasi karyawan.',
+          'Tentukan tanggal utama dan tanggal alternatif.',
+          'Hitung jumlah peserta realistis berdasarkan konfirmasi awal.',
+          'Tentukan kisaran budget per peserta dan total budget perusahaan.',
+          'Pilih paket berdasarkan durasi dan kapasitas (Team Building 20-300 peserta atau Gathering Perusahaan 30-500 peserta).',
+          'Tentukan apakah keluarga karyawan ikut atau acara hanya untuk karyawan.',
+          'Siapkan kebutuhan administrasi seperti penawaran, invoice, dan bukti pembayaran.',
+          'Tanyakan fasilitas termasuk, biaya tambahan, dan kebijakan perubahan jadwal.',
+        ],
+        bacaJuga: {
+          label: 'Lihat simulasi anggaran di artikel Harga Outbound Perusahaan di Pujon',
+          href: '/blog/harga-outbound-perusahaan-pujon',
+        },
+      },
+      {
+        heading: 'Data Peserta Apa yang Perlu Dikumpulkan Panitia?',
+        paragraphs: [
+          'Panitia perlu mengumpulkan nama peserta, divisi, nomor kontak, kebutuhan konsumsi, kondisi kesehatan relevan, dan kebutuhan khusus untuk penyesuaian kegiatan. Kelompok sebaiknya mencampur karyawan dari divisi berbeda agar interaksi baru terbentuk, sementara info kesehatan disampaikan secara terbatas kepada fasilitator.',
+        ],
+      },
+      {
+        heading: 'Bagaimana Contoh Rundown Outbound Perusahaan 3 sampai 6 Jam?',
+        paragraphs: [
+          'Rundown outbound perusahaan umumnya berisi registrasi, pembukaan, ice breaking, permainan inti, istirahat, refleksi, makan bersama, dan penutup. Contoh alur untuk Team Building 3-4 jam adalah sebagai berikut.',
+        ],
+        table: {
+          headers: ['Waktu', 'Kegiatan', 'Tujuan'],
+          rows: [
+            ['0-20 menit', 'Registrasi dan pembukaan', 'Kesiapan peserta dan penyampaian tujuan'],
+            ['20-45 menit', 'Ice breaking dan pembentukan tim', 'Mencairkan sekat antar divisi'],
+            ['45-100 menit', 'Tantangan komunikasi', 'Melatih instruksi dan mendengarkan'],
+            ['100-115 menit', 'Istirahat', 'Memulihkan energi dan hidrasi'],
+            ['115-175 menit', 'Tantangan strategi', 'Melatih perencanaan dan kepemimpinan'],
+            ['175-210 menit', 'Refleksi dan apresiasi', 'Menghubungkan pengalaman dengan pekerjaan'],
+            ['210-240 menit', 'Foto bersama dan penutup', 'Dokumentasi dan kesan akhir'],
+          ],
+        },
+      },
+      {
+        heading: 'Perlengkapan Apa yang Harus Disiapkan Panitia?',
+        paragraphs: [
+          'Panitia perlu menyiapkan daftar peserta, banner, dokumentasi, hadiah, obat sederhana, perlengkapan registrasi, dan kontak darurat sebelum outbound perusahaan:',
+        ],
+        bullets: [
+          'Daftar peserta dan pembagian kelompok.',
+          'Nomor kontak panitia, penyedia, sopir, dan fasilitas kesehatan terdekat.',
+          'Banner atau backdrop jika dibutuhkan untuk dokumentasi.',
+          'Kamera atau tim dokumentasi foto dan video.',
+          'Hadiah, sertifikat apresiasi, atau doorprize jika direncanakan.',
+          'Obat sederhana, plester, perlengkapan P3K, air mineral cadangan, dan plastik pakaian basah.',
+        ],
+      },
+      {
+        heading: 'Bagaimana Mengatur Transportasi dan Titik Kumpul?',
+        paragraphs: [
+          'Transportasi outbound perusahaan perlu diatur dengan titik kumpul yang jelas, daftar kendaraan, penanggung jawab bus, dan waktu keberangkatan yang memiliki buffer agar meminimalkan keterlambatan di jalur Batu–Pujon.',
+        ],
+      },
+      {
+        heading: 'Komunikasi Apa yang Harus Dikirim kepada Karyawan?',
+        paragraphs: [
+          'Komunikasi kepada karyawan harus mencakup tujuan acara, tanggal, titik kumpul, rundown singkat, pakaian nyaman, alas kaki tertutup, perlengkapan pribadi, konsumsi, dan kontak panitia dalam pengumuman bertahap sebelum hari keberangkatan.',
+        ],
+      },
+      {
+        heading: 'Bagaimana Cara Booking Setelah Checklist Siap?',
+        paragraphs: [
+          'Cara booking outbound perusahaan setelah checklist siap adalah mengirim tanggal, jumlah peserta, tujuan acara, dan paket pilihan melalui WhatsApp untuk meminta penawaran tertulis:',
+        ],
+        waTemplate:
+          'Halo admin Outbound Pujon, kami dari [nama perusahaan] berencana mengadakan outbound pada [tanggal] untuk [jumlah] peserta. Tujuan acara kami adalah [tujuan acara]. Kami tertarik dengan paket [nama paket].\nMohon info ketersediaan, harga final, fasilitas termasuk, contoh rundown, jumlah fasilitator, dan ketentuan booking. Terima kasih.',
+        bacaJuga: {
+          label: 'Baca Tips Memilih Vendor Outbound Perusahaan yang Aman untuk HRD',
+          href: '/blog/tips-memilih-vendor-outbound-perusahaan',
+        },
+      },
+      {
+        heading: 'Kesimpulan',
+        paragraphs: [
+          'Checklist outbound perusahaan Pujon membantu HRD mengelola tujuan, peserta, budget, rundown, transportasi, konsumsi, dan komunikasi secara rapi. Setelah checklist siap, minta penawaran tertulis melalui WhatsApp dan periksa kembali semua ketentuan sebelum pembayaran.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'tips-memilih-vendor-outbound-perusahaan',
+    title: 'Tips Memilih Vendor Outbound Perusahaan yang Aman',
+    metaTitle: 'Tips Memilih Vendor Outbound Perusahaan yang Aman',
+    metaDescription:
+      'Tips memilih vendor outbound perusahaan untuk HRD dan panitia. Periksa paket, fasilitator, keamanan, harga, fasilitas, dan ketentuan booking sebelum membayar.',
+    keywords: 'tips memilih vendor outbound perusahaan fasilitator keamanan penawaran outing kantor pujon',
+    category: 'Tips Outbound',
+    publishedAt: '17 Desember 2026',
+    publishedIso: '2026-12-17',
+    readTime: '8 menit baca',
+    author: 'Tim Outbound Pujon',
+    authorRole: 'Ditinjau oleh Tim Outbound Pujon',
+    image: '/images/paket/team-building.webp',
+    imageAlt: 'HRD menerapkan tips memilih vendor outbound perusahaan sebelum booking outing kantor',
+    excerpt:
+      'Tips memilih vendor outbound perusahaan adalah memeriksa tujuan acara, paket, fasilitator, keamanan, fasilitas termasuk, harga final, dan ketentuan tertulis sebelum pembayaran.',
+    ringkasanInti: [
+      'Vendor outbound yang tepat mampu menyesuaikan kegiatan dengan tujuan perusahaan, jumlah karyawan, dan kondisi peserta.',
+      'HRD perlu membandingkan durasi, kapasitas, fasilitas termasuk, jumlah fasilitator, dan total biaya antar vendor.',
+      'Harga tercantum Outbound Pujon pada 16 Desember 2026 mulai Rp125.000 per peserta untuk Fun Games.',
+      'Keamanan peserta bergantung pada instruksi jelas, permainan inklusif, pengawasan fasilitator, dan rencana cadangan cuaca.',
+      'Semua kesepakatan penting harus tercatat dalam penawaran tertulis sebelum perusahaan membayar uang muka.',
+    ],
+    sourceBasis: 'Halaman Paket Outbound Pujon yang diakses 16 Desember 2026 dan praktik umum pengadaan acara perusahaan.',
+    relatedPackageSlug: 'gathering-perusahaan',
+    relatedSlugs: [
+      'paket-outbound-pujon-untuk-perusahaan',
+      'harga-outbound-perusahaan-pujon',
+      'checklist-outbound-perusahaan-pujon',
+    ],
+    sections: [
+      {
+        paragraphs: [
+          'Tips memilih vendor outbound perusahaan adalah memeriksa tujuan acara, paket, fasilitator, keamanan, fasilitas termasuk, harga final, dan ketentuan tertulis sebelum pembayaran.',
+        ],
+      },
+      {
+        heading: 'Mengapa Memilih Vendor Outbound Perusahaan Tidak Boleh Asal Murah?',
+        paragraphs: [
+          'Memilih vendor outbound perusahaan tidak boleh asal murah karena harga rendah dapat berarti fasilitas terbatas, fasilitator kurang, atau biaya tambahan yang belum dijelaskan. Perbandingan harus dilakukan secara setara antara durasi, kapasitas, konsumsi, dan dokumentasi.',
+        ],
+        image: {
+          src: '/images/paket/gathering-perusahaan.webp',
+          alt: 'Fasilitator memandu karyawan dalam kegiatan vendor outbound perusahaan di Pujon',
+        },
+      },
+      {
+        heading: 'Kriteria Apa yang Harus Diperiksa dari Vendor Outbound?',
+        paragraphs: [
+          'Kriteria vendor outbound perusahaan yang harus diperiksa meliputi kesesuaian paket, pengalaman fasilitator, keamanan, kapasitas rombongan, fasilitas, dan kejelasan administrasi (penawaran tertulis, invoice, bukti pembayaran, dan ketentuan perubahan jadwal).',
+        ],
+      },
+      {
+        heading: 'Bagaimana Menilai Keamanan Kegiatan Outbound Perusahaan?',
+        paragraphs: [
+          'Keamanan outbound perusahaan dinilai dari kesesuaian permainan, instruksi fasilitator, pengawasan kelompok, kesiapan pertolongan pertama, dan rencana cadangan cuaca (seperti area beratap atau penyesuaian rundown saat hujan di Pujon).',
+        ],
+      },
+      {
+        heading: 'Pertanyaan Apa yang Harus Diajukan kepada Vendor Outbound?',
+        paragraphs: [
+          'Pertanyaan kepada vendor outbound harus mencakup paket, harga final, fasilitas termasuk, jumlah fasilitator, rundown, keamanan, cuaca, perubahan jadwal, dan administrasi pembayaran:',
+        ],
+        bullets: [
+          'Paket apa yang paling sesuai dengan tujuan dan jumlah peserta perusahaan kami?',
+          'Berapa harga final per peserta untuk tanggal yang kami pilih?',
+          'Fasilitas apa saja yang sudah termasuk dan apa saja yang berbayar terpisah?',
+          'Berapa jumlah fasilitator dan penanggung jawab acara di lokasi?',
+          'Bagaimana contoh rundown dan pembagian kelompok peserta?',
+          'Bagaimana penyesuaian permainan untuk peserta dengan kebutuhan khusus?',
+          'Bagaimana rencana cadangan jika hujan atau cuaca buruk?',
+          'Bagaimana ketentuan perubahan jumlah peserta, perubahan tanggal, dan pembatalan?',
+          'Berapa uang muka, kapan pelunasan, dan dokumen administrasi apa yang disediakan?',
+        ],
+      },
+      {
+        heading: 'Bagaimana Cara Membandingkan Harga dan Fasilitas Antar Vendor?',
+        paragraphs: [
+          'Cara membandingkan vendor outbound adalah menyamakan durasi, jumlah peserta, fasilitas termasuk, dan kebutuhan acara sebelum menilai total harga:',
+        ],
+        table: {
+          headers: ['Komponen', 'Hal yang Dibandingkan'],
+          rows: [
+            ['Paket dan durasi', 'Jenis kegiatan dan total waktu acara'],
+            ['Harga per peserta', 'Harga final untuk jumlah peserta perusahaan'],
+            ['Fasilitas termasuk', 'Fasilitator, perlengkapan, konsumsi, dokumentasi, sound system'],
+            ['Kapasitas dan fasilitator', 'Jumlah peserta maksimum dan rasio pendamping'],
+            ['Keamanan', 'Penyesuaian permainan, pertolongan pertama, rencana cuaca'],
+            ['Administrasi', 'Penawaran, invoice, uang muka, pelunasan, perubahan jadwal'],
+            ['Total biaya', 'Harga paket ditambah transportasi dan kebutuhan pendukung'],
+          ],
+        },
+        bacaJuga: {
+          label: 'Bandingkan simulasi biaya di artikel Harga Outbound Perusahaan di Pujon',
+          href: '/blog/harga-outbound-perusahaan-pujon',
+        },
+      },
+      {
+        heading: 'Tanda Apa yang Menunjukkan Vendor Outbound Kurang Siap?',
+        paragraphs: [
+          'Vendor outbound kurang siap apabila harga tidak jelas, fasilitas tidak dirinci, rundown tidak dapat dijelaskan, menolak membuat penawaran tertulis, serta ketentuan perubahan jadwal tidak disampaikan sejak awal.',
+        ],
+      },
+      {
+        heading: 'Bagaimana Cara Booking Vendor Outbound dengan Aman?',
+        paragraphs: [
+          'Cara booking vendor outbound dengan aman adalah meminta penawaran tertulis, memeriksa semua ketentuan, menyepakati uang muka, dan menyimpan bukti pembayaran perusahaan melalui jalur resmi.',
+        ],
+        bacaJuga: {
+          label: 'Lihat panduan utama Paket Outbound Pujon untuk Perusahaan dan Instansi',
+          href: '/blog/paket-outbound-pujon-untuk-perusahaan',
+        },
+      },
+      {
+        heading: 'Kesimpulan',
+        paragraphs: [
+          'Tips memilih vendor outbound perusahaan adalah menilai kesesuaian paket, fasilitator, keamanan, fasilitas, harga final, dan administrasi secara menyeluruh. Penawaran tertulis adalah perlindungan utama sebelum perusahaan melakukan pembayaran.',
+        ],
+      },
+    ],
+  },
   {
     slug: 'paket-outbound-pujon',
     title: 'Paket Outbound Pujon untuk Tim Sekolah dan Keluarga',

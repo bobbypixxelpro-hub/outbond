@@ -1,10 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
-import PaketCard from '../../components/PaketCard.astro';
 import Icons from '../../components/Icons.astro';
 import { BLOG_ARTICLES } from '../../data/blog';
-import { getPaketBySlug } from '../../data/paket';
 import { SITE, FAQS, buildWaLink } from '../../data/site';
 
 export function getStaticPaths() {
@@ -15,20 +13,33 @@ export function getStaticPaths() {
 }
 
 const { article } = Astro.props;
-const relatedPaket = getPaketBySlug(article.relatedPackageSlug);
-const relatedArticles = article.relatedSlugs?.length
-  ? BLOG_ARTICLES.filter((a) => article.relatedSlugs!.includes(a.slug)).slice(0, 2)
-  : BLOG_ARTICLES.filter((a) => a.slug !== article.slug).slice(0, 2);
-const waDiscuss = buildWaLink(`Halo Outbound Pujon, saya baru membaca artikel "${article.title}" dan ingin konsultasi rencana acara.`);
+
+const relatedArticles = (
+  article.relatedSlugs?.length
+    ? BLOG_ARTICLES.filter((a) => article.relatedSlugs!.includes(a.slug))
+    : BLOG_ARTICLES.filter((a) => a.slug !== article.slug)
+).slice(0, 3);
+
+const waDiscuss = buildWaLink(
+  `Halo Admin Outbound Pujon, saya baru membaca artikel "${article.title}" dan ingin konsultasi program outbound.`
+);
+
+// Pisahkan section intro (tanpa heading), section isi (sebelum Kesimpulan), dan section Kesimpulan (jika ada)
+const introSection = article.sections[0] && !article.sections[0].heading ? article.sections[0] : null;
+const remainingSections = introSection ? article.sections.slice(1) : article.sections;
+const kesimpulanIndex = remainingSections.findIndex(
+  (s) => s.heading?.toLowerCase() === 'kesimpulan'
+);
+const bodySections =
+  kesimpulanIndex >= 0 ? remainingSections.slice(0, kesimpulanIndex) : remainingSections;
+const kesimpulanSection = kesimpulanIndex >= 0 ? remainingSections[kesimpulanIndex] : null;
 
 const tocItems = [
-  ...(article.ringkasanInti?.length
-    ? [{ id: 'ringkasan-inti', label: 'Poin Utama' }]
-    : [{ id: 'ringkasan-artikel', label: 'Pendahuluan' }]),
-  ...article.sections
+  ...bodySections
     .map((sec, idx) => (sec.heading ? { id: `bagian-${idx + 1}`, label: sec.heading } : null))
     .filter((item): item is { id: string; label: string } => item !== null),
-  { id: 'faq-artikel', label: 'Pertanyaan Umum (FAQ)' },
+  { id: 'faq', label: 'Pertanyaan yang Sering Diajukan (FAQ)' },
+  ...(kesimpulanSection ? [{ id: 'kesimpulan', label: 'Kesimpulan' }] : []),
 ];
 
 const pageTitle = article.metaTitle || `${article.title} — Blog Outbound Pujon`;
@@ -61,9 +72,8 @@ const jsonLd = {
   <div class="read-progress" id="articleProgressBar" aria-hidden="true"></div>
 
   <PageHeader
-    eyebrow={article.category}
     title={article.title}
-    subtitle={`Ditulis oleh ${article.author} (${article.authorRole}) · ${article.publishedAt} · ${article.readTime}`}
+    subtitle={`Diperbarui: ${article.publishedAt} · ${article.category} · Oleh ${article.author}`}
     breadcrumbs={[
       { label: 'Beranda', href: '/' },
       { label: 'Blog', href: '/blog' },
@@ -74,26 +84,37 @@ const jsonLd = {
   <section class="section">
     <div class="container">
       <div class="detail-layout detail-layout--article">
-        <!-- Isi Artikel -->
+        <!-- Konten Utama Artikel (Format LokaJatim) -->
         <article class="detail-main">
-          <div class="article-cover">
-            <img src={article.image} alt={article.imageAlt} loading="eager" />
-          </div>
-
           <div class="detail-box article-prose">
+            <figure class="article-figure article-cover" style="height: auto; aspect-ratio: auto;">
+              <img src={article.image} alt={article.imageAlt} loading="eager" />
+              <figcaption>{article.imageAlt}</figcaption>
+            </figure>
+
+            {introSection && (
+              <p class="article-lead">
+                {introSection.paragraphs[0]}
+              </p>
+            )}
+
+            {introSection && introSection.paragraphs.slice(1).map((p) => (
+              <p>{p}</p>
+            ))}
+
             {article.ringkasanInti && article.ringkasanInti.length > 0 && (
-              <section id="ringkasan-inti" class="article-tip" style="margin-bottom: 0.25rem;">
-                <ul style="padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.4rem;">
+              <div class="article-summary-box">
+                <ul>
                   {article.ringkasanInti.map((point) => (
                     <li>{point}</li>
                   ))}
                 </ul>
-              </section>
+              </div>
             )}
 
-            {article.sections.map((sec, idx) => (
+            {bodySections.map((sec, idx) => (
               <section
-                id={sec.heading ? `bagian-${idx + 1}` : idx === 0 ? 'ringkasan-artikel' : undefined}
+                id={sec.heading ? `bagian-${idx + 1}` : undefined}
                 style="display: flex; flex-direction: column; gap: 0.9rem;"
               >
                 {sec.heading && <h2>{sec.heading}</h2>}
@@ -140,19 +161,20 @@ const jsonLd = {
                   <div class="wa-preview-box">{sec.waTemplate}</div>
                 )}
                 {sec.image && (
-                  <figure style="margin: 0.35rem 0;">
-                    <div class="article-cover" style="aspect-ratio: 4 / 3;">
-                      <img src={sec.image.src} alt={sec.image.alt} loading="lazy" decoding="async" />
-                    </div>
+                  <figure class="article-figure">
+                    <img src={sec.image.src} alt={sec.image.alt} loading="lazy" decoding="async" />
+                    <figcaption>{sec.image.alt}</figcaption>
                   </figure>
                 )}
-                {sec.relatedLink && (
-                  <p>
-                    <a href={sec.relatedLink.href} class="blog-read-link">
-                      <span>{sec.relatedLink.label}</span>
-                      <Icons name="arrow-right" size={15} />
-                    </a>
-                  </p>
+                {sec.bacaJuga && (
+                  <blockquote class="baca-juga">
+                    Baca Juga: <a href={sec.bacaJuga.href}>{sec.bacaJuga.label}</a>.
+                  </blockquote>
+                )}
+                {sec.relatedLink && !sec.bacaJuga && (
+                  <blockquote class="baca-juga">
+                    Baca Juga: <a href={sec.relatedLink.href}>{sec.relatedLink.label}</a>.
+                  </blockquote>
                 )}
                 {sec.tip && (
                   <div class="article-tip">
@@ -162,32 +184,55 @@ const jsonLd = {
               </section>
             ))}
 
+            <!-- FAQ di dalam alur artikel (Format LokaJatim) -->
+            <section id="faq" style="display: flex; flex-direction: column; gap: 0.9rem;">
+              <h2>Pertanyaan yang Sering Diajukan (FAQ)</h2>
+              <div class="faq-list" id="articleFaqList" style="max-width: 100%; margin-inline: 0;">
+                {FAQS.map((faq, idx) => (
+                  <div class:list={['faq-item', { 'is-open': idx === 0 }]}>
+                    <button
+                      type="button"
+                      class="faq-trigger"
+                      aria-expanded={idx === 0 ? 'true' : 'false'}
+                    >
+                      <span>{faq.q}</span>
+                      <span class="faq-chevron">
+                        <Icons name="chevron-down" size={18} />
+                      </span>
+                    </button>
+                    <div class="faq-panel">
+                      <p>{faq.a}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {kesimpulanSection && (
+              <section id="kesimpulan" style="display: flex; flex-direction: column; gap: 0.9rem;">
+                <h2>{kesimpulanSection.heading}</h2>
+                {kesimpulanSection.paragraphs.map((p) => (
+                  <p>{p}</p>
+                ))}
+                {kesimpulanSection.bullets && (
+                  <ul>
+                    {kesimpulanSection.bullets.map((b) => (
+                      <li>{b}</li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            )}
+
             {article.sourceBasis && (
-              <p class="text-muted" style="font-size: 0.86rem; padding-top: 0.75rem; border-top: 1px dashed var(--sand-line);">
+              <p class="text-muted" style="font-size: 0.85rem; padding-top: 0.75rem; border-top: 1px dashed var(--sand-line);">
                 <strong>Sumber &amp; Pembaruan:</strong> {article.sourceBasis}
               </p>
             )}
           </div>
-
-          <div class="cta-minimal">
-            <div>
-              <h2>Butuh Bantuan Menyusun Rundown Acara?</h2>
-              <p>Diskusikan jumlah peserta dan kebutuhan tim Anda langsung via WhatsApp.</p>
-            </div>
-            <div class="cta-minimal-actions">
-              <a href={waDiscuss} target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                <Icons name="whatsapp" size={16} />
-                <span>Konsultasi WA</span>
-              </a>
-              <a href="/paket" class="blog-read-link">
-                <span>Lihat Paket</span>
-                <Icons name="arrow-right" size={15} />
-              </a>
-            </div>
-          </div>
         </article>
 
-        <!-- Sidebar: Daftar Isi & Paket Terkait -->
+        <!-- Sidebar Sticky: Daftar Isi & CTA Sidebar (Format LokaJatim) -->
         <aside class="detail-sidebar detail-sidebar-sticky">
           <div class="detail-box toc-card is-open" id="articleTocCard">
             <button
@@ -242,84 +287,47 @@ const jsonLd = {
             </div>
           </div>
 
-          {relatedPaket && (
-            <div class="toc-related-paket">
-              <span class="eyebrow">Paket Terkait Artikel Ini</span>
-              <PaketCard paket={relatedPaket} />
-            </div>
-          )}
+          <div class="cta-sidebar-card toc-related-paket">
+            <span class="eyebrow">Konsultasi Program</span>
+            <h3>Butuh Penawaran Resmi untuk Tim Anda?</h3>
+            <p>Diskusikan jumlah peserta, tanggal, dan kebutuhan rundown bersama tim Outbound Pujon via WhatsApp.</p>
+            <a
+              href={waDiscuss}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-wa-bright btn-block"
+            >
+              <Icons name="whatsapp" size={18} />
+              <span>Chat Admin WA</span>
+            </a>
+          </div>
         </aside>
       </div>
-    </div>
-  </section>
 
-  <!-- Artikel Terkait -->
-  <section class="section section-alt">
-    <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Baca Juga</span>
-        <h2 class="section-title">Artikel Outbound &amp; Wisata Lainnya</h2>
-      </div>
+      <!-- Artikel Terkait 3 Kolom (Format LokaJatim) -->
+      <div class="mt-4" style="padding-top: 2.5rem; margin-top: 3rem; border-top: 1px solid var(--sand-line);">
+        <h2 class="section-title" style="font-size: 1.55rem; margin-bottom: 1.5rem;">Artikel Terkait</h2>
 
-      <div class="grid-2" style="gap: 1.75rem;">
-        {relatedArticles.map((item) => (
-          <article class="card">
-            <a href={`/blog/${item.slug}`} class="card-media">
-              <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" />
-              <span class="card-badge">{item.category}</span>
-            </a>
-            <div class="card-body">
-              <div class="card-meta-row">
-                <span>{item.publishedAt}</span>
-                <span>·</span>
-                <span>{item.readTime}</span>
+        <div class="grid-3">
+          {relatedArticles.map((item) => (
+            <article class="card">
+              <a href={`/blog/${item.slug}`} class="card-media">
+                <img src={item.image} alt={item.imageAlt} loading="lazy" decoding="async" />
+              </a>
+              <div class="card-body">
+                <h3 class="card-title" style="font-size: 1.05rem;">
+                  <a href={`/blog/${item.slug}`}>{item.title}</a>
+                </h3>
+                <div style="margin-top: auto;">
+                  <a href={`/blog/${item.slug}`} class="blog-read-link">
+                    <span>Baca Artikel</span>
+                    <Icons name="arrow-right" size={15} />
+                  </a>
+                </div>
               </div>
-              <h3 class="card-title" style="font-size: 1.15rem;">
-                <a href={`/blog/${item.slug}`}>{item.title}</a>
-              </h3>
-              <p class="card-text">{item.excerpt}</p>
-              <div style="margin-top: auto;">
-                <a href={`/blog/${item.slug}`} class="blog-read-link">
-                  <span>Baca Artikel</span>
-                  <Icons name="arrow-right" size={15} />
-                </a>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="section" id="faq-artikel">
-    <div class="container">
-      <div class="section-header center">
-        <span class="eyebrow">Pertanyaan Umum</span>
-        <h2 class="section-title">FAQ Seputar Outbound di Pujon</h2>
-        <p class="section-lead">
-          Jawaban cepat untuk pertanyaan yang paling sering diajukan peserta dan panitia sebelum memesan jadwal.
-        </p>
-      </div>
-
-      <div class="faq-list" id="articleFaqList">
-        {FAQS.map((faq, idx) => (
-          <div class:list={['faq-item', { 'is-open': idx === 0 }]}>
-            <button
-              type="button"
-              class="faq-trigger"
-              aria-expanded={idx === 0 ? 'true' : 'false'}
-            >
-              <span>{faq.q}</span>
-              <span class="faq-chevron">
-                <Icons name="chevron-down" size={18} />
-              </span>
-            </button>
-            <div class="faq-panel">
-              <p>{faq.a}</p>
-            </div>
-          </div>
-        ))}
+            </article>
+          ))}
+        </div>
       </div>
     </div>
   </section>
