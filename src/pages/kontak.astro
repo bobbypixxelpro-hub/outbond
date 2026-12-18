@@ -195,7 +195,7 @@ const directWa = buildWaLink('Halo Outbound Pujon, saya mau konsultasi jadwal da
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const waNumber = form.getAttribute('data-wa-number') || '6282142789136';
+      const waNumber = form.getAttribute('data-wa-number') || '62895637280400';
       const text = buildMessage();
       const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(text)}`;
       window.open(url, '_blank', 'noopener,noreferrer');

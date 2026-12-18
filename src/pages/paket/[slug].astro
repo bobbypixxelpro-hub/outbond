@@ -333,7 +333,7 @@ const jsonLd = {
     if (!slider) return;
     const basePrice = Number(slider.getAttribute('data-base-price') || '150000');
     const paketName = slider.getAttribute('data-paket-name') || 'Outbound Pujon';
-    const waNumber = slider.getAttribute('data-wa-number') || '6282142789136';
+    const waNumber = slider.getAttribute('data-wa-number') || '62895637280400';
 
     if (paxValEl) paxValEl.textContent = `${pax} orang`;
     if (totalEl) totalEl.textContent = `Rp${(pax * basePrice).toLocaleString('id-ID')}`;
@@ -366,7 +366,7 @@ const jsonLd = {
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const paketName = form.getAttribute('data-paket-name') || 'Outbound Pujon';
-      const waNumber = form.getAttribute('data-wa-number') || '6282142789136';
+      const waNumber = form.getAttribute('data-wa-number') || '62895637280400';
       const nama = (document.getElementById('offerNama') as HTMLInputElement).value.trim();
       const pax = (document.getElementById('offerPax') as HTMLInputElement).value.trim();
       const tanggal = (document.getElementById('offerTanggal') as HTMLInputElement).value.trim();

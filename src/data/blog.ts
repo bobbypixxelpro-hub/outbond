@@ -40,6 +40,501 @@ export interface BlogArticle {
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
+    slug: 'paket-outbound-pujon-untuk-sekolah',
+    title: 'Paket Outbound Pujon untuk Sekolah dan Kampus',
+    metaTitle: 'Paket Outbound Pujon untuk Sekolah dan Kampus',
+    metaDescription:
+      'Paket outbound Pujon untuk sekolah dan kampus mulai Rp125.000 per peserta. Bandingkan paket pelajar dan fun games, lalu booking via WhatsApp sekarang.',
+    keywords: 'paket outbound pujon untuk sekolah kampus pelajar mahasiswa study tour ldks makrab guru',
+    category: 'Tips Outbound',
+    publishedAt: '18 Desember 2026',
+    publishedIso: '2026-12-18',
+    readTime: '9 menit baca',
+    author: 'Tim Outbound Pujon',
+    authorRole: 'Ditinjau oleh Tim Outbound Pujon',
+    image: '/images/paket/outbound-pelajar.webp',
+    imageAlt: 'Siswa mengikuti paket outbound Pujon untuk sekolah dengan permainan kerja sama berkelompok',
+    excerpt:
+      'Paket outbound Pujon untuk sekolah adalah kegiatan luar ruang edukatif bagi siswa dan mahasiswa untuk melatih kerja sama, kepemimpinan, disiplin, dan keberanian tampil.',
+    ringkasanInti: [
+      'Pilihan paling relevan untuk sekolah dan kampus adalah Fun Games, Outbound Pelajar, Team Building, dan Camping dan Api Unggun.',
+      'Harga tercantum pada 16 Desember 2026 mulai Rp125.000 per peserta untuk Fun Games dan Rp135.000 per peserta untuk Outbound Pelajar.',
+      'Outbound Pelajar berdurasi 3-4 jam dengan kapasitas tercantum 25-400 peserta.',
+      'Paket yang tepat ditentukan oleh jenjang pendidikan, tujuan pembelajaran, jumlah peserta, durasi, dan budget sekolah.',
+      'Booking melalui WhatsApp sebaiknya mencantumkan nama institusi, jenjang, tanggal, jumlah peserta, dan tujuan kegiatan.',
+    ],
+    sourceBasis:
+      'Halaman Paket Outbound Pujon yang diakses 16 Desember 2026 dan data wisata Kecamatan Pujon dari Pemerintah Kabupaten Malang.',
+    relatedPackageSlug: 'outbound-pelajar',
+    relatedSlugs: [
+      'harga-outbound-sekolah-pujon',
+      'checklist-outbound-sekolah-pujon',
+      'rundown-outbound-sekolah-pujon',
+    ],
+    sections: [
+      {
+        paragraphs: [
+          'Paket outbound Pujon untuk sekolah adalah kegiatan luar ruang edukatif bagi siswa dan mahasiswa untuk melatih kerja sama, kepemimpinan, disiplin, dan keberanian tampil.',
+        ],
+      },
+      {
+        heading: 'Mengapa Sekolah Memilih Outbound di Pujon?',
+        paragraphs: [
+          'Sekolah memilih outbound di Pujon karena udara dataran tinggi yang sejuk dan area terbuka Kabupaten Malang mendukung pembelajaran karakter di luar kelas.',
+          'Di dalam kelas, siswa banyak menerima materi secara kognitif. Di luar kelas, siswa harus mengambil keputusan, mendengarkan teman, membagi tugas, mengelola waktu, dan menghadapi kegagalan kecil dalam suasana yang aman. Outbound yang dirancang dengan baik memiliki tujuan jelas, alur terstruktur, pembagian kelompok, tantangan aman, dan refleksi singkat.',
+          'Pujon berada di Kabupaten Malang, Jawa Timur. Data Pemerintah Kabupaten Malang mencatat Kecamatan Pujon memiliki 39 tempat wisata lokal pada periode pendataan 2019, terdiri dari 12 obyek wisata alam, 11 obyek wisata buatan, 6 obyek wisata edukasi, dan 10 obyek wisata budaya. Konteks tersebut membuat Pujon relevan untuk study tour, kegiatan tengah semester, LDKS, makrab, dan outing kampus dari Malang Raya.',
+        ],
+        image: {
+          src: '/images/paket/fun-games.webp',
+          alt: 'Mahasiswa mengikuti kegiatan outbound kampus di Pujon Kabupaten Malang bersama fasilitator',
+        },
+      },
+      {
+        heading: 'Paket Outbound Pujon Apa Saja yang Cocok untuk Sekolah?',
+        paragraphs: [
+          'Paket outbound Pujon untuk sekolah yang paling relevan adalah Fun Games, Outbound Pelajar, Team Building, serta Camping dan Api Unggun sesuai tujuan kegiatan. Berdasarkan halaman paket yang diakses pada 16 Desember 2026, pilihan yang dapat dipertimbangkan guru dan panitia kampus adalah sebagai berikut.',
+        ],
+        table: {
+          headers: ['Paket', 'Harga Tercantum', 'Durasi', 'Kapasitas', 'Kebutuhan Sekolah'],
+          rows: [
+            ['Fun Games Pujon', 'Rp125.000 per peserta', '2-3 jam', '20-500 peserta', 'Ice breaking dan acara santai'],
+            ['Outbound Pelajar', 'Rp135.000 per peserta', '3-4 jam', '25-400 peserta', 'Edukasi karakter siswa dan mahasiswa'],
+            ['Team Building Pujon', 'Rp175.000 per peserta', '3-4 jam', '20-300 peserta', 'OSIS, guru, organisasi kampus'],
+            ['Camping dan Api Unggun', 'Rp350.000 per peserta', '1 malam, 2 hari', '20-150 peserta', 'Makrab dan kebersamaan lebih lama'],
+          ],
+        },
+      },
+      {
+        heading: 'Kapan Sekolah Cukup Memilih Fun Games?',
+        paragraphs: [
+          'Sekolah cukup memilih Fun Games apabila tujuan kegiatan hanya mencairkan suasana, membuka acara, atau memberi hiburan ringan selama 2 sampai 3 jam. Paket ini cocok untuk selingan study tour, pembuka kegiatan kampus, atau acara komunitas pelajar yang waktunya terbatas.',
+        ],
+      },
+      {
+        heading: 'Kapan Outbound Pelajar Lebih Tepat untuk Siswa?',
+        paragraphs: [
+          'Outbound Pelajar lebih tepat untuk siswa yang membutuhkan kegiatan edukatif terstruktur selama 3 sampai 4 jam dengan fokus kerja sama dan karakter. Guru dapat menyampaikan target pembelajaran sejak awal, misalnya disiplin, sportivitas, kepemimpinan, atau keberanian tampil. Untuk mahasiswa, fokus dapat digeser pada kekompakan organisasi dan komunikasi antar angkatan.',
+        ],
+        bacaJuga: {
+          label: 'Rundown Outbound Sekolah di Pujon 3 sampai 4 Jam yang Membuat Siswa Aktif',
+          href: '/blog/rundown-outbound-sekolah-pujon',
+        },
+      },
+      {
+        heading: 'Apakah Camping Cocok untuk Sekolah dan Kampus?',
+        paragraphs: [
+          'Camping dan Api Unggun cocok untuk makrab, LDKS, dan organisasi kampus yang ingin kebersamaan lebih lama bagi 20 sampai 150 peserta. Untuk siswa sekolah, keamanan, izin orang tua, rasio pendamping, serta rencana cadangan cuaca harus menjadi prioritas utama sebelum kegiatan dimulai.',
+        ],
+      },
+      {
+        heading: 'Bagaimana Cara Memilih Paket Sesuai Jenjang dan Budget?',
+        paragraphs: [
+          'Cara memilih paket outbound sekolah sesuai budget adalah menentukan jenjang peserta, tujuan pembelajaran, jumlah rombongan, durasi, lalu membandingkan total biaya. Gunakan urutan keputusan berikut:',
+        ],
+        numberedList: [
+          'Tentukan satu tujuan utama, misalnya karakter siswa, kepemimpinan OSIS, atau kekompakan organisasi.',
+          'Hitung jumlah peserta realistis dan jumlah guru atau pendamping.',
+          'Pilih durasi yang sesuai dengan usia peserta dan waktu perjalanan.',
+          'Pisahkan fasilitas wajib dan fasilitas tambahan, lalu tanyakan fasilitas yang termasuk dalam harga.',
+          'Bandingkan total biaya, termasuk transportasi, konsumsi, dan dokumentasi.',
+          'Minta penawaran tertulis melalui WhatsApp agar harga dan ketentuan tercatat jelas.',
+        ],
+        bacaJuga: {
+          label: 'Harga Outbound Sekolah di Pujon Mulai Rp125 Ribu: Panduan Guru Menghitung Budget',
+          href: '/blog/harga-outbound-sekolah-pujon',
+        },
+      },
+      {
+        heading: 'Tujuan Pembelajaran Apa yang Perlu Ditentukan Guru?',
+        paragraphs: [
+          'Guru perlu menentukan tujuan pembelajaran yang spesifik agar fasilitator dapat memilih permainan, pembagian kelompok, dan refleksi yang relevan—misalnya melatih instruksi jelas, mendorong siswa pendiam berkontribusi, atau melatih calon pengurus OSIS mengambil keputusan dalam waktu terbatas.',
+        ],
+      },
+      {
+        heading: 'Kesalahan Apa yang Sering Terjadi pada Outbound Sekolah?',
+        paragraphs: [
+          'Kesalahan outbound sekolah yang sering terjadi adalah tujuan tidak jelas, rundown terlalu padat, permainan tidak sesuai usia, permainan tidak inklusif, tidak mendata kondisi kesehatan siswa, dan ketentuan biaya tidak diperiksa sebelum pembayaran.',
+        ],
+        bacaJuga: {
+          label: 'Checklist Outbound Sekolah di Pujon untuk Guru dan Panitia Kampus',
+          href: '/blog/checklist-outbound-sekolah-pujon',
+        },
+      },
+      {
+        heading: 'Bagaimana Cara Booking Outbound Sekolah via WhatsApp?',
+        paragraphs: [
+          'Cara booking outbound sekolah via WhatsApp adalah mengirim nama institusi, jenjang peserta, tanggal acara, jumlah rombongan, tujuan kegiatan, dan paket pilihan:',
+        ],
+        waTemplate:
+          'Halo admin Outbound Pujon, kami dari [nama sekolah atau kampus] berencana mengadakan outbound pada [tanggal] untuk [jumlah] peserta jenjang [SD, SMP, SMA, atau mahasiswa].\nTujuan kegiatan kami adalah [karakter siswa, LDKS, makrab, atau tujuan lain]. Kami tertarik dengan paket [nama paket]. Mohon info ketersediaan, harga final, fasilitas termasuk, contoh rundown, jumlah fasilitator, dan ketentuan booking.\nTerima kasih.',
+      },
+      {
+        heading: 'Kesimpulan',
+        paragraphs: [
+          'Paket outbound Pujon untuk sekolah tersedia dalam pilihan Fun Games, Outbound Pelajar, Team Building, dan Camping dan Api Unggun. Langkah berikutnya adalah menentukan tujuan yang spesifik, menghitung peserta realistis, lalu meminta penawaran tertulis melalui WhatsApp resmi Outbound Pujon.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'harga-outbound-sekolah-pujon',
+    title: 'Harga Outbound Sekolah di Pujon Mulai Rp125 Ribu',
+    metaTitle: 'Harga Outbound Sekolah di Pujon Mulai Rp125 Ribu',
+    metaDescription:
+      'Harga outbound sekolah di Pujon mulai Rp125.000 per siswa. Bandingkan Fun Games, Outbound Pelajar, Team Building, camping, dan hitung budget rombongan.',
+    keywords: 'harga outbound sekolah pujon budget outbound siswa iuran paket outbound pelajar',
+    category: 'Tips Outbound',
+    publishedAt: '18 Desember 2026',
+    publishedIso: '2026-12-18',
+    readTime: '7 menit baca',
+    author: 'Tim Outbound Pujon',
+    authorRole: 'Ditinjau oleh Tim Outbound Pujon',
+    image: '/images/paket/fun-games.webp',
+    imageAlt: 'Guru membandingkan harga outbound sekolah Pujon untuk menyusun budget siswa',
+    excerpt:
+      'Harga outbound sekolah Pujon mulai Rp125.000 per peserta untuk Fun Games dan Rp135.000 per peserta untuk Outbound Pelajar berdurasi 3-4 jam.',
+    ringkasanInti: [
+      'Harga tercantum pada 16 Desember 2026 adalah Fun Games Rp125.000, Outbound Pelajar Rp135.000, Team Building Rp175.000, dan Camping Rp350.000 per peserta.',
+      'Estimasi dasar 100 siswa berkisar dari Rp12.500.000 sampai Rp35.000.000, tergantung paket yang dipilih.',
+      'Total budget sekolah juga dipengaruhi transportasi, konsumsi, dokumentasi, dan kebutuhan pendamping.',
+      'Harga final perlu dikonfirmasi melalui WhatsApp karena tanggal, jumlah peserta, dan fasilitas termasuk dapat memengaruhi penawaran.',
+      'Paket termurah tepat untuk ice breaking, sedangkan Outbound Pelajar tepat untuk pembelajaran karakter yang lebih terstruktur.',
+    ],
+    sourceBasis: 'Halaman Paket Outbound Pujon yang diakses 16 Desember 2026.',
+    relatedPackageSlug: 'outbound-pelajar',
+    relatedSlugs: [
+      'paket-outbound-pujon-untuk-sekolah',
+      'checklist-outbound-sekolah-pujon',
+      'rundown-outbound-sekolah-pujon',
+    ],
+    sections: [
+      {
+        paragraphs: [
+          'Harga outbound sekolah Pujon mulai Rp125.000 per peserta untuk Fun Games dan Rp135.000 per peserta untuk Outbound Pelajar berdurasi 3-4 jam.',
+        ],
+      },
+      {
+        heading: 'Berapa Harga Outbound Sekolah di Pujon per Siswa?',
+        paragraphs: [
+          'Harga outbound sekolah di Pujon berkisar Rp125.000 sampai Rp350.000 per siswa, tergantung paket, durasi, kapasitas rombongan, dan fasilitas yang termasuk. Berikut rincian harga yang tercantum pada halaman paket Outbound Pujon saat diakses 16 Desember 2026.',
+        ],
+        table: {
+          headers: ['Paket', 'Harga per Peserta', 'Durasi', 'Kapasitas'],
+          rows: [
+            ['Fun Games Pujon', 'Rp125.000', '2-3 jam', '20-500 peserta'],
+            ['Outbound Pelajar', 'Rp135.000', '3-4 jam', '25-400 peserta'],
+            ['Team Building Pujon', 'Rp175.000', '3-4 jam', '20-300 peserta'],
+            ['Camping dan Api Unggun', 'Rp350.000', '1 malam, 2 hari', '20-150 peserta'],
+          ],
+        },
+        image: {
+          src: '/images/blog/wisata-pujon.webp',
+          alt: 'Panitia menghitung budget harga outbound sekolah Pujon berdasarkan jumlah peserta',
+        },
+      },
+      {
+        heading: 'Berapa Budget Outbound untuk 50 dan 100 Siswa?',
+        paragraphs: [
+          'Budget dasar outbound sekolah dihitung dari harga per peserta dikalikan jumlah siswa, sebelum transportasi, konsumsi, dokumentasi, dan biaya tambahan lain.',
+        ],
+        table: {
+          headers: ['Paket', 'Estimasi 50 Peserta', 'Estimasi 100 Peserta'],
+          rows: [
+            ['Fun Games', 'Rp6.250.000', 'Rp12.500.000'],
+            ['Outbound Pelajar', 'Rp6.750.000', 'Rp13.500.000'],
+            ['Team Building', 'Rp8.750.000', 'Rp17.500.000'],
+            ['Camping dan Api Unggun', 'Rp17.500.000', 'Rp35.000.000'],
+          ],
+        },
+        tip: 'Panitia sebaiknya membuat skenario hemat (paket dan fasilitas inti) serta skenario ideal (termasuk transportasi, konsumsi, dokumentasi, dan perlengkapan pendukung) untuk mempermudah keputusan kepala sekolah dan orang tua.',
+      },
+      {
+        heading: 'Biaya Apa Saja yang Mungkin Belum Termasuk Harga?',
+        paragraphs: [
+          'Biaya yang mungkin belum termasuk harga outbound sekolah meliputi transportasi bus, konsumsi siswa dan guru pendamping, dokumentasi foto/video, sound system, hadiah, dan dana cadangan untuk kebutuhan mendadak.',
+        ],
+      },
+      {
+        heading: 'Bagaimana Cara Membandingkan Harga Antar Paket Sekolah?',
+        paragraphs: [
+          'Cara membandingkan harga outbound sekolah adalah menilai durasi, tujuan pembelajaran, kapasitas, jumlah fasilitator, fasilitas termasuk, dan total biaya—bukan hanya harga per siswa. Selisih Rp10.000 antara Fun Games dan Outbound Pelajar sebanding dengan durasi 3-4 jam yang lebih edukatif.',
+        ],
+        bacaJuga: {
+          label: 'Panduan lengkap Paket Outbound Pujon untuk Sekolah dan Kampus',
+          href: '/blog/paket-outbound-pujon-untuk-sekolah',
+        },
+      },
+      {
+        heading: 'Pertanyaan Apa yang Harus Diajukan Sebelum Membayar?',
+        paragraphs: [
+          'Sebelum membayar, panitia perlu menanyakan harga final, fasilitas termasuk, biaya tambahan, jumlah fasilitator, ketentuan cuaca, perubahan tanggal, uang muka, pelunasan, dan dokumen administrasi:',
+        ],
+        bullets: [
+          'Apakah harga per peserta masih berlaku untuk tanggal dan jumlah siswa kami?',
+          'Fasilitas apa saja yang sudah termasuk dalam harga paket?',
+          'Apakah konsumsi, air mineral, dokumentasi, dan sound system termasuk?',
+          'Berapa jumlah fasilitator dan pendamping yang disiapkan?',
+          'Bagaimana ketentuan jika jumlah peserta berubah mendekati hari acara?',
+          'Bagaimana kebijakan perubahan tanggal, pembatalan, dan cuaca buruk?',
+          'Berapa uang muka dan kapan pelunasan harus dilakukan?',
+          'Dokumen administrasi apa yang disediakan untuk sekolah atau kampus?',
+        ],
+      },
+      {
+        heading: 'Apakah Harga Outbound Sekolah Bisa Berubah?',
+        paragraphs: [
+          'Harga outbound sekolah dapat berubah mengikuti tanggal acara, jumlah peserta, fasilitas tambahan, dan kebijakan penyedia saat booking. Jika menyusun proposal jauh hari, mintalah masa berlaku penawaran secara tertulis.',
+        ],
+        bacaJuga: {
+          label: 'Checklist Outbound Sekolah di Pujon untuk Guru dan Panitia Kampus',
+          href: '/blog/checklist-outbound-sekolah-pujon',
+        },
+      },
+      {
+        heading: 'Kesimpulan',
+        paragraphs: [
+          'Harga outbound sekolah Pujon mulai dari Rp125.000 per peserta dan naik sesuai durasi serta fokus kegiatan. Guru dapat menyusun budget dengan mengalikan harga per siswa, menambahkan biaya pendukung, lalu meminta penawaran tertulis melalui WhatsApp.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'checklist-outbound-sekolah-pujon',
+    title: 'Checklist Outbound Sekolah di Pujon untuk Guru',
+    metaTitle: 'Checklist Outbound Sekolah di Pujon untuk Guru',
+    metaDescription:
+      'Checklist outbound sekolah di Pujon untuk guru dan panitia kampus. Siapkan izin, peserta, budget, transportasi, perlengkapan, dan booking mudah via WhatsApp.',
+    keywords: 'checklist outbound sekolah pujon persiapan outbound siswa izin orang tua guru pendamping',
+    category: 'Panduan Event',
+    publishedAt: '18 Desember 2026',
+    publishedIso: '2026-12-18',
+    readTime: '7 menit baca',
+    author: 'Tim Outbound Pujon',
+    authorRole: 'Ditinjau oleh Tim Outbound Pujon',
+    image: '/images/hero/hero-outbound-pujon.webp',
+    imageAlt: 'Guru memeriksa checklist outbound sekolah Pujon sebelum keberangkatan siswa',
+    excerpt:
+      'Checklist outbound sekolah Pujon membantu guru menyiapkan izin, peserta, budget, transportasi, pendamping, perlengkapan, dan komunikasi orang tua sebelum hari acara.',
+    ringkasanInti: [
+      'Persiapan outbound sekolah dimulai dari tujuan pembelajaran, jumlah peserta, tanggal, dan persetujuan budget.',
+      'Outbound Pelajar berdurasi 3-4 jam dengan kapasitas tercantum 25-400 peserta pada 16 Desember 2026.',
+      'Izin orang tua, data kesehatan relevan, dan rasio pendamping perlu disiapkan untuk siswa sekolah.',
+      'Transportasi, titik kumpul, konsumsi, dan kontak darurat harus jelas sebelum keberangkatan.',
+      'Komunikasi kepada orang tua dan peserta perlu mencakup rundown singkat, pakaian, perlengkapan, dan jam pulang.',
+    ],
+    sourceBasis: 'Halaman Paket Outbound Pujon yang diakses 16 Desember 2026 dan praktik umum pengelolaan kegiatan sekolah.',
+    relatedPackageSlug: 'outbound-pelajar',
+    relatedSlugs: [
+      'paket-outbound-pujon-untuk-sekolah',
+      'harga-outbound-sekolah-pujon',
+      'rundown-outbound-sekolah-pujon',
+    ],
+    sections: [
+      {
+        paragraphs: [
+          'Checklist outbound sekolah Pujon membantu guru menyiapkan izin, peserta, budget, transportasi, pendamping, perlengkapan, dan komunikasi orang tua sebelum hari acara.',
+        ],
+      },
+      {
+        heading: 'Mengapa Guru Membutuhkan Checklist Outbound Sekolah?',
+        paragraphs: [
+          'Guru membutuhkan checklist outbound sekolah karena kegiatan luar kelas melibatkan banyak siswa, izin, transportasi, konsumsi, dan koordinasi dengan penyedia kegiatan. Checklist juga sangat membantu panitia organisasi mahasiswa saat menyiapkan makrab atau upgrading agar tidak ada detail penting yang terlewat.',
+        ],
+        image: {
+          src: '/images/paket/outbound-pelajar.webp',
+          alt: 'Panitia menyiapkan daftar peserta dan perlengkapan outbound sekolah di Pujon',
+        },
+      },
+      {
+        heading: 'Apa Checklist Sebelum Booking Outbound Sekolah?',
+        paragraphs: [
+          'Checklist sebelum booking outbound sekolah meliputi tujuan pembelajaran, jenjang peserta, tanggal alternatif, jumlah rombongan, budget, dan pilihan paket:',
+        ],
+        bullets: [
+          'Tentukan tujuan utama, misalnya karakter siswa, kepemimpinan OSIS, atau kekompakan organisasi.',
+          'Tentukan jenjang peserta dan rentang usia siswa atau mahasiswa.',
+          'Tentukan tanggal utama dan tanggal alternatif.',
+          'Hitung jumlah peserta realistis dan jumlah guru pendamping.',
+          'Tentukan kisaran budget per peserta dan total budget institusi.',
+          'Pilih paket berdasarkan durasi dan kapasitas (misalnya Outbound Pelajar 25-400 peserta).',
+          'Siapkan kebutuhan administrasi seperti penawaran, invoice, dan bukti pembayaran.',
+          'Tanyakan fasilitas termasuk, biaya tambahan, dan kebijakan perubahan jadwal.',
+        ],
+        bacaJuga: {
+          label: 'Lihat simulasi anggaran di artikel Harga Outbound Sekolah di Pujon',
+          href: '/blog/harga-outbound-sekolah-pujon',
+        },
+      },
+      {
+        heading: 'Data Peserta Apa yang Perlu Dikumpulkan Panitia?',
+        paragraphs: [
+          'Panitia perlu mengumpulkan nama peserta, kelas atau angkatan, kontak darurat, kebutuhan konsumsi, kondisi kesehatan relevan (alergi, asma, obat pribadi), dan izin orang tua untuk siswa. Informasi kesehatan disampaikan secara terbatas kepada pendamping dan fasilitator.',
+        ],
+      },
+      {
+        heading: 'Bagaimana Mengatur Pendamping dan Pembagian Kelompok?',
+        paragraphs: [
+          'Pendamping outbound sekolah perlu dibagi berdasarkan kelompok peserta agar pengawasan, kehadiran, dan laporan kondisi siswa cepat ditangani. Pembagian kelompok yang mencampur kelas atau angkatan berbeda efektif memperluas relasi serta melatih kepemimpinan bergilir.',
+        ],
+      },
+      {
+        heading: 'Perlengkapan Apa yang Harus Disiapkan Panitia dan Peserta?',
+        paragraphs: [
+          'Panitia perlu menyiapkan daftar peserta, pembagian kelompok, kontak darurat, banner, kamera dokumentasi, hadiah sederhana, perlengkapan P3K, air mineral cadangan, dan tas sampah. Peserta membawa pakaian nyaman, alas kaki tertutup tidak licin, topi, botol minum, pakaian ganti, dan obat pribadi.',
+        ],
+      },
+      {
+        heading: 'Bagaimana Mengatur Transportasi dan Titik Kumpul?',
+        paragraphs: [
+          'Transportasi outbound sekolah perlu diatur dengan titik kumpul yang jelas, daftar kendaraan, penanggung jawab bus yang memeriksa kehadiran sebelum berangkat dan pulang, serta buffer waktu perjalanan agar rundown tidak terpotong.',
+        ],
+      },
+      {
+        heading: 'Komunikasi Apa yang Harus Dikirim kepada Orang Tua dan Peserta?',
+        paragraphs: [
+          'Komunikasi outbound sekolah harus mencakup tujuan kegiatan, tanggal, titik kumpul, rundown singkat, pakaian, perlengkapan, konsumsi, jam pulang, dan kontak panitia dalam tiga tahap pengingat. Untuk mahasiswa, tekankan bahwa kegiatan bersifat kebersamaan dan bebas perpeloncoan.',
+        ],
+        bacaJuga: {
+          label: 'Contoh alur kegiatan di artikel Rundown Outbound Sekolah di Pujon',
+          href: '/blog/rundown-outbound-sekolah-pujon',
+        },
+      },
+      {
+        heading: 'Bagaimana Cara Booking Setelah Checklist Siap?',
+        paragraphs: [
+          'Cara booking outbound sekolah setelah checklist siap adalah mengirim nama institusi, jenjang, tanggal, jumlah peserta, tujuan kegiatan, dan paket pilihan melalui WhatsApp:',
+        ],
+        waTemplate:
+          'Halo admin Outbound Pujon, kami dari [nama sekolah atau kampus] berencana mengadakan outbound pada [tanggal] untuk [jumlah] peserta jenjang [SD, SMP, SMA, atau mahasiswa]. Tujuan kegiatan kami adalah [tujuan kegiatan].\nKami tertarik dengan paket [nama paket]. Mohon info ketersediaan, harga final, fasilitas termasuk, contoh rundown, jumlah fasilitator, dan ketentuan booking. Terima kasih.',
+      },
+      {
+        heading: 'Kesimpulan',
+        paragraphs: [
+          'Checklist outbound sekolah Pujon membantu guru dan panitia kampus mengelola izin, peserta, budget, pendamping, transportasi, perlengkapan, dan komunikasi secara rapi. Setelah checklist siap, minta penawaran tertulis melalui WhatsApp resmi Outbound Pujon sebelum pembayaran dan keberangkatan.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'rundown-outbound-sekolah-pujon',
+    title: 'Rundown Outbound Sekolah di Pujon 3 sampai 4 Jam',
+    metaTitle: 'Rundown Outbound Sekolah di Pujon 3 sampai 4 Jam',
+    metaDescription:
+      'Rundown outbound sekolah di Pujon 3-4 jam untuk guru dan panitia kampus. Lihat alur ice breaking, games, istirahat, refleksi, dan penutupnya di sini ya.',
+    keywords: 'rundown outbound sekolah pujon ice breaking games refleksi ldks makrab mahasiswa',
+    category: 'Tips Outbound',
+    publishedAt: '18 Desember 2026',
+    publishedIso: '2026-12-18',
+    readTime: '7 menit baca',
+    author: 'Tim Outbound Pujon',
+    authorRole: 'Ditinjau oleh Tim Outbound Pujon',
+    image: '/images/paket/team-building.webp',
+    imageAlt: 'Fasilitator memimpin rundown outbound sekolah Pujon dengan ice breaking untuk siswa',
+    excerpt:
+      'Rundown outbound sekolah Pujon selama 3-4 jam berisi registrasi, ice breaking, permainan kerja sama, istirahat, tantangan strategi, refleksi, dan penutup.',
+    ringkasanInti: [
+      'Outbound Pelajar tercantum berdurasi 3-4 jam dengan kapasitas 25-400 peserta pada 16 Desember 2026.',
+      'Rundown yang baik dimulai dengan pengarahan keamanan dan ice breaking agar peserta siap bergerak.',
+      'Permainan inti sebaiknya melatih komunikasi, pembagian peran, strategi, dan sportivitas.',
+      'Istirahat dan hidrasi perlu dijadwalkan agar siswa tidak kelelahan di tengah kegiatan.',
+      'Refleksi singkat menghubungkan pengalaman permainan dengan nilai pembelajaran di sekolah atau kampus.',
+    ],
+    sourceBasis: 'Halaman Paket Outbound Pujon yang diakses 16 Desember 2026 dan praktik umum fasilitasi outbound pelajar.',
+    relatedPackageSlug: 'outbound-pelajar',
+    relatedSlugs: [
+      'paket-outbound-pujon-untuk-sekolah',
+      'harga-outbound-sekolah-pujon',
+      'checklist-outbound-sekolah-pujon',
+    ],
+    sections: [
+      {
+        paragraphs: [
+          'Rundown outbound sekolah Pujon selama 3-4 jam berisi registrasi, ice breaking, permainan kerja sama, istirahat, tantangan strategi, refleksi, dan penutup.',
+        ],
+      },
+      {
+        heading: 'Mengapa Rundown Outbound Sekolah Harus Terstruktur?',
+        paragraphs: [
+          'Rundown outbound sekolah harus terstruktur karena alur yang jelas menjaga energi peserta, keamanan kegiatan, dan ketercapaian tujuan pembelajaran. Struktur memberi kerangka waktu yang rapi, sementara fleksibilitas tetap dijaga agar fasilitator bisa menyesuaikan dengan cuaca dan kondisi rombongan.',
+        ],
+        image: {
+          src: '/images/paket/outbound-pelajar.webp',
+          alt: 'Siswa mengikuti games dalam rundown outbound sekolah Pujon secara berkelompok',
+        },
+      },
+      {
+        heading: 'Bagaimana Contoh Rundown Outbound Sekolah 3 sampai 4 Jam?',
+        paragraphs: [
+          'Contoh rundown outbound sekolah 3-4 jam dimulai dari registrasi, ice breaking, permainan inti, istirahat, tantangan akhir, refleksi, dan penutup:',
+        ],
+        table: {
+          headers: ['Waktu', 'Kegiatan', 'Tujuan'],
+          rows: [
+            ['0-20 menit', 'Registrasi, pengarahan, pemanasan', 'Kesiapan dan keamanan peserta'],
+            ['20-45 menit', 'Ice breaking dan pembagian kelompok', 'Mencairkan suasana dan membangun identitas tim'],
+            ['45-105 menit', 'Permainan kerja sama dan komunikasi', 'Melatih instruksi, mendengarkan, dan pembagian peran'],
+            ['105-120 menit', 'Istirahat dan minum', 'Memulihkan energi peserta'],
+            ['120-180 menit', 'Tantangan strategi dan problem solving', 'Melatih perencanaan, ketekunan, dan sportivitas'],
+            ['180-210 menit', 'Refleksi dan apresiasi', 'Menghubungkan permainan dengan nilai pembelajaran'],
+            ['210-240 menit', 'Foto bersama dan penutup', 'Dokumentasi dan kesan akhir'],
+          ],
+        },
+      },
+      {
+        heading: 'Kegiatan Apa yang Cocok untuk Ice Breaking Siswa?',
+        paragraphs: [
+          'Kegiatan ice breaking siswa yang cocok adalah permainan gerak ringan, perkenalan kelompok, dan tantangan singkat yang inklusif agar semua peserta bergerak, berbaur lintas kelas, dan membangun yel tim sebelum permainan inti dimulai.',
+        ],
+      },
+      {
+        heading: 'Games Apa yang Cocok untuk Permainan Inti Outbound Sekolah?',
+        paragraphs: [
+          'Games inti outbound sekolah yang cocok meliputi tantangan komunikasi, estafet kelompok, permainan strategi, dan problem solving yang disesuaikan tingkat kesulitannya dengan jenjang usia peserta.',
+        ],
+        bacaJuga: {
+          label: 'Lihat pilihan paket di panduan Paket Outbound Pujon untuk Sekolah dan Kampus',
+          href: '/blog/paket-outbound-pujon-untuk-sekolah',
+        },
+      },
+      {
+        heading: 'Berapa Lama Waktu Istirahat dan Refleksi yang Ideal?',
+        paragraphs: [
+          'Waktu istirahat outbound sekolah yang ideal adalah sekitar 15 menit di tengah kegiatan untuk minum dan memulihkan energi, sedangkan refleksi dilakukan 20-30 menit sebelum penutup untuk menghubungkan pengalaman permainan dengan nilai di sekolah atau kampus.',
+        ],
+      },
+      {
+        heading: 'Bagaimana Menyesuaikan Rundown untuk SD, SMP, SMA, dan Mahasiswa?',
+        paragraphs: [
+          'Untuk siswa SD, perbanyak gerak ringan, instruksi sederhana, apresiasi, dan jeda istirahat. Untuk SMP dan SMA, tekankan kepemimpinan, strategi, dan problem solving (LDKS/OSIS). Untuk mahasiswa, fokuskan pada kekompakan organisasi, komunikasi antar angkatan, dan kepemimpinan.',
+        ],
+      },
+      {
+        heading: 'Kesalahan Apa yang Membuat Rundown Outbound Tidak Efektif?',
+        paragraphs: [
+          'Rundown outbound tidak efektif apabila terlalu padat tanpa buffer perpindahan kelompok, permainan tidak sesuai usia peserta, serta waktu refleksi ditiadakan karena jadwal molor.',
+        ],
+        bacaJuga: {
+          label: 'Checklist Outbound Sekolah di Pujon agar Persiapan Guru Lebih Rapi',
+          href: '/blog/checklist-outbound-sekolah-pujon',
+        },
+      },
+      {
+        heading: 'Bagaimana Cara Booking Rundown Outbound Sekolah via WhatsApp?',
+        paragraphs: [
+          'Cara booking rundown outbound sekolah via WhatsApp adalah mengirim nama institusi, jenjang peserta, jumlah rombongan, tujuan pembelajaran, dan tanggal acara:',
+        ],
+        waTemplate:
+          'Halo admin Outbound Pujon, kami dari [nama sekolah atau kampus] berencana mengadakan outbound pada [tanggal] untuk [jumlah] peserta jenjang [SD, SMP, SMA, atau mahasiswa].\nTujuan kegiatan kami adalah [karakter siswa, LDKS, makrab, atau tujuan lain]. Mohon info paket yang sesuai, contoh rundown, harga final, fasilitas termasuk, jumlah fasilitator, dan ketentuan booking. Terima kasih.',
+      },
+      {
+        heading: 'Kesimpulan',
+        paragraphs: [
+          'Rundown outbound sekolah Pujon selama 3-4 jam dapat disusun dari registrasi, ice breaking, permainan inti, istirahat, tantangan strategi, refleksi, dan penutup. Setelah alur disepakati, minta penawaran tertulis melalui WhatsApp resmi Outbound Pujon agar jadwal, fasilitas, dan ketentuan acara tercatat jelas.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'paket-outbound-pujon-untuk-perusahaan',
     title: 'Paket Outbound Pujon untuk Perusahaan dan Instansi',
     metaTitle: 'Paket Outbound Pujon untuk Perusahaan dan Instansi',

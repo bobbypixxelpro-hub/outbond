@@ -4,8 +4,8 @@ export const SITE = {
   description:
     'Layanan outbound, team building, gathering perusahaan, dan wisata edukasi alam di kawasan hutan pinus Pujon, Kabupaten Malang, Jawa Timur.',
   domain: 'https://outboundpujon.com',
-  whatsappNumber: '6282142789136',
-  phoneDisplay: '082142789136',
+  whatsappNumber: '62895637280400',
+  phoneDisplay: '0895-6372-80400',
   email: 'halo@outboundpujon.com',
   address:
     'Jl. Brigjen Abd Manan Wijaya No. 88, Pujon Kidul, Kec. Pujon, Kab. Malang, Jawa Timur 65391',
