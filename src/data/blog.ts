@@ -40,6 +40,503 @@ export interface BlogArticle {
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   {
+    slug: 'cara-memilih-paket-outbound-pujon',
+    title: 'Cara Memilih Paket Outbound Pujon yang Tepat',
+    metaTitle: 'Cara Memilih Paket Outbound Pujon yang Tepat',
+    metaDescription:
+      'Cara memilih paket outbound Pujon berdasarkan tujuan, jumlah peserta, durasi, dan budget per orang. Bandingkan 6 paket lalu booking via WhatsApp resmi.',
+    keywords: 'cara memilih paket outbound pujon fun games team building gathering pelajar keluarga camping budget',
+    category: 'Panduan Event',
+    publishedAt: '19 Desember 2026',
+    publishedIso: '2026-12-19',
+    readTime: '9 menit baca',
+    author: 'Tim Outbound Pujon',
+    authorRole: 'Ditinjau oleh Tim Outbound Pujon',
+    image: '/images/hero/hero-outbound-pujon.webp',
+    imageAlt: 'Panitia membandingkan cara memilih paket outbound Pujon untuk rombongan perusahaan dan sekolah',
+    excerpt:
+      'Cara memilih paket outbound Pujon yang tepat adalah mencocokkan tujuan acara, profil peserta, jumlah rombongan, durasi, dan budget per orang.',
+    ringkasanInti: [
+      'Outbound Pujon memiliki 6 pilihan paket dengan harga tercantum Rp125.000 sampai Rp350.000 per peserta pada 16 Desember 2026.',
+      'Fun Games cocok untuk ice breaking, sedangkan Team Building cocok untuk kolaborasi dan kepemimpinan tim.',
+      'Outbound Pelajar cocok untuk siswa dan mahasiswa, sedangkan Family Gathering cocok untuk keluarga dan komunitas.',
+      'Gathering Perusahaan cocok untuk outing kantor berdurasi lebih panjang, sedangkan Camping cocok untuk kebersamaan menginap.',
+      'Paket terbaik ditentukan oleh tujuan acara dan kondisi peserta, bukan hanya harga termurah.',
+    ],
+    sourceBasis:
+      'Halaman Paket Outbound Pujon yang diakses 16 Desember 2026 dan data wisata Kecamatan Pujon dari Pemerintah Kabupaten Malang.',
+    relatedPackageSlug: 'fun-games-pujon',
+    relatedSlugs: [
+      'perbandingan-paket-outbound-pujon',
+      'paket-outbound-pujon-sesuai-jumlah-peserta',
+      'kesalahan-memilih-paket-outbound',
+    ],
+    sections: [
+      {
+        paragraphs: [
+          'Cara memilih paket outbound Pujon yang tepat adalah mencocokkan tujuan acara, profil peserta, jumlah rombongan, durasi, dan budget per orang.',
+        ],
+      },
+      {
+        heading: 'Mengapa Memilih Paket Outbound Tidak Boleh Asal Murah?',
+        paragraphs: [
+          'Memilih paket outbound tidak boleh asal murah karena paket yang tidak sesuai tujuan dapat membuat peserta bosan, lelah, atau tidak mendapat manfaat kegiatan.',
+          'Rombongan perusahaan yang membutuhkan perbaikan komunikasi tidak cukup diberi permainan santai tanpa refleksi. Siswa yang membutuhkan pembelajaran karakter membutuhkan fasilitasi edukatif. Keluarga dengan anak dan orang tua membutuhkan tempo lebih santai dan aktivitas inklusif. Harga tetap penting, tetapi harus dinilai bersama durasi, kapasitas, fokus kegiatan, dan fasilitas termasuk.',
+        ],
+        image: {
+          src: '/images/paket/team-building.webp',
+          alt: 'Rombongan mengikuti kegiatan outbound di Pujon Kabupaten Malang bersama fasilitator',
+        },
+      },
+      {
+        heading: 'Apa Saja 6 Paket Outbound Pujon yang Bisa Dibandingkan?',
+        paragraphs: [
+          'Enam paket outbound Pujon adalah Fun Games, Team Building, Gathering Perusahaan, Outbound Pelajar, Family Gathering, serta Camping dan Api Unggun. Berdasarkan halaman paket yang diakses pada 16 Desember 2026, perbandingan awalnya adalah sebagai berikut.',
+        ],
+        table: {
+          headers: ['Paket', 'Harga Tercantum', 'Durasi', 'Kapasitas', 'Fokus Utama'],
+          rows: [
+            ['Fun Games', 'Rp125.000 per peserta', '2-3 jam', '20-500 peserta', 'Ice breaking dan hiburan'],
+            ['Outbound Pelajar', 'Rp135.000 per peserta', '3-4 jam', '25-400 peserta', 'Edukasi karakter siswa'],
+            ['Family Gathering', 'Rp150.000 per peserta', '3-5 jam', '20-200 peserta', 'Kebersamaan keluarga'],
+            ['Team Building', 'Rp175.000 per peserta', '3-4 jam', '20-300 peserta', 'Kolaborasi dan kepemimpinan'],
+            ['Gathering Perusahaan', 'Rp200.000 per peserta', '4-6 jam', '30-500 peserta', 'Outing kantor lengkap'],
+            ['Camping dan Api Unggun', 'Rp350.000 per peserta', '1 malam, 2 hari', '20-150 peserta', 'Kebersamaan menginap'],
+          ],
+        },
+        bacaJuga: {
+          label: 'Perbandingan 6 Paket Outbound Pujon untuk Rombongan: Mana yang Cocok?',
+          href: '/blog/perbandingan-paket-outbound-pujon',
+        },
+      },
+      {
+        heading: 'Langkah Pertama Apa yang Harus Ditentukan Panitia?',
+        paragraphs: [
+          'Langkah pertama memilih paket outbound adalah menentukan satu tujuan utama acara dan profil peserta yang akan mengikuti kegiatan—meliputi usia, kondisi fisik, hubungan antar peserta, serta apakah kegiatan menjadi acara utama atau selingan.',
+        ],
+      },
+      {
+        heading: 'Bagaimana Memilih Paket Berdasarkan Jumlah Peserta?',
+        paragraphs: [
+          'Paket outbound dipilih berdasarkan jumlah peserta dengan mencocokkan rombongan pada kapasitas minimum dan maksimum setiap paket yang tersedia. Rombongan 20-50 peserta fleksibel memilih hampir semua paket, 100-200 peserta perlu memperhatikan rasio fasilitator, sedangkan di atas 200 peserta lebih cocok Fun Games, Gathering Perusahaan, Outbound Pelajar, atau Team Building.',
+        ],
+        bacaJuga: {
+          label: 'Paket Outbound Pujon Sesuai Jumlah Peserta 20 sampai 500 Orang',
+          href: '/blog/paket-outbound-pujon-sesuai-jumlah-peserta',
+        },
+      },
+      {
+        heading: 'Bagaimana Memilih Paket Berdasarkan Durasi Acara?',
+        paragraphs: [
+          'Fun Games berdurasi 2-3 jam cocok untuk selingan acara, Outbound Pelajar dan Team Building berdurasi 3-4 jam cocok untuk edukasi dan kolaborasi, Family Gathering 3-5 jam memberi tempo santai keluarga, Gathering Perusahaan 4-6 jam cocok untuk outing utama, dan Camping 2 hari 1 malam cocok untuk kebersamaan menginap.',
+        ],
+      },
+      {
+        heading: 'Bagaimana Memilih Paket Berdasarkan Budget per Orang?',
+        paragraphs: [
+          'Budget Rp125.000 per peserta mengarah pada Fun Games, Rp135.000 ke Outbound Pelajar, Rp150.000 ke Family Gathering, Rp175.000 ke Team Building, dan Rp200.000 ke Gathering Perusahaan. Selisih biaya perlu dinilai bersama durasi, fasilitasi, dan fasilitas pendukung seperti konsumsi maupun dokumentasi.',
+        ],
+      },
+      {
+        heading: 'Paket Apa yang Cocok untuk Perusahaan, Sekolah, dan Keluarga?',
+        paragraphs: [
+          'Perusahaan memilih Team Building atau Gathering Perusahaan, sekolah memilih Outbound Pelajar (atau Fun Games untuk selingan study tour), dan keluarga memilih Family Gathering dengan permainan lintas usia yang inklusif.',
+        ],
+      },
+      {
+        heading: 'Mengapa Pujon Cocok untuk Kegiatan Outbound Rombongan?',
+        paragraphs: [
+          'Pujon berada di dataran tinggi Kabupaten Malang dengan udara sejuk dan 39 tempat wisata lokal (12 obyek alam, 11 buatan, 6 edukasi, 10 budaya berdasarkan data Pemkab Malang 2019), termasuk Desa Wisata Pujon Kidul. Coban Rondo menjadi landmark terdekat sebagai konteks wilayah.',
+        ],
+      },
+      {
+        heading: 'Kesalahan Apa yang Sering Terjadi saat Memilih Paket?',
+        paragraphs: [
+          'Kesalahan memilih paket outbound yang sering terjadi adalah tujuan tidak jelas, jumlah peserta belum pasti, fasilitas termasuk tidak diperiksa, durasi tidak sesuai kondisi peserta, serta tidak menyampaikan kebutuhan khusus peserta sejak awal.',
+        ],
+        bacaJuga: {
+          label: 'Kesalahan Memilih Paket Outbound yang Sering Terjadi dan Cara Menghindarinya',
+          href: '/blog/kesalahan-memilih-paket-outbound',
+        },
+      },
+      {
+        heading: 'Bagaimana Cara Booking Paket Outbound Pujon via WhatsApp?',
+        paragraphs: [
+          'Cara booking paket outbound Pujon via WhatsApp adalah mengirim tujuan acara, profil peserta, tanggal, jumlah rombongan, durasi, dan budget per orang:',
+        ],
+        waTemplate:
+          'Halo admin Outbound Pujon, kami dari [nama institusi atau rombongan] berencana mengadakan outbound pada [tanggal] untuk [jumlah] peserta. Tujuan kegiatan kami adalah [tujuan acara] dengan budget sekitar [budget] per peserta.\nMohon rekomendasi paket yang sesuai, harga final, fasilitas termasuk, contoh rundown, jumlah fasilitator, dan ketentuan booking. Terima kasih.',
+      },
+      {
+        heading: 'Kesimpulan',
+        paragraphs: [
+          'Cara memilih paket outbound Pujon yang tepat adalah mencocokkan tujuan, profil peserta, jumlah rombongan, durasi, dan budget per orang. Mulailah dari satu tujuan utama dan jumlah peserta realistis, lalu minta rekomendasi serta penawaran tertulis melalui WhatsApp resmi Outbound Pujon.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'perbandingan-paket-outbound-pujon',
+    title: 'Perbandingan 6 Paket Outbound Pujon untuk Rombongan',
+    metaTitle: 'Perbandingan 6 Paket Outbound Pujon untuk Rombongan',
+    metaDescription:
+      'Perbandingan paket outbound Pujon dari Fun Games sampai Camping. Cek harga, durasi, kapasitas, dan fokus kegiatan rombongan, lalu booking via WhatsApp.',
+    keywords: 'perbandingan paket outbound pujon fun games team building gathering pelajar keluarga camping',
+    category: 'Panduan Event',
+    publishedAt: '19 Desember 2026',
+    publishedIso: '2026-12-19',
+    readTime: '7 menit baca',
+    author: 'Tim Outbound Pujon',
+    authorRole: 'Ditinjau oleh Tim Outbound Pujon',
+    image: '/images/paket/gathering-perusahaan.webp',
+    imageAlt: 'Tabel perbandingan paket outbound Pujon untuk perusahaan sekolah dan keluarga',
+    excerpt:
+      'Perbandingan paket outbound Pujon menunjukkan pilihan harga Rp125.000 sampai Rp350.000 per peserta dengan durasi 2 jam sampai menginap.',
+    ringkasanInti: [
+      'Fun Games adalah pilihan paling ringkas dan terjangkau untuk ice breaking rombongan.',
+      'Outbound Pelajar dan Family Gathering berada pada kisaran harga menengah untuk sekolah dan keluarga.',
+      'Team Building dan Gathering Perusahaan cocok untuk kebutuhan kolaborasi serta outing kantor.',
+      'Camping dan Api Unggun memberi pengalaman menginap dengan harga tercantum tertinggi.',
+      'Kapasitas paket berkisar 20 sampai 500 peserta, tergantung jenis kegiatan.',
+    ],
+    sourceBasis: 'Halaman Paket Outbound Pujon yang diakses 16 Desember 2026.',
+    relatedPackageSlug: 'team-building-pujon',
+    relatedSlugs: [
+      'cara-memilih-paket-outbound-pujon',
+      'paket-outbound-pujon-sesuai-jumlah-peserta',
+      'kesalahan-memilih-paket-outbound',
+    ],
+    sections: [
+      {
+        paragraphs: [
+          'Perbandingan paket outbound Pujon menunjukkan pilihan harga Rp125.000 sampai Rp350.000 per peserta dengan durasi 2 jam sampai menginap.',
+        ],
+      },
+      {
+        heading: 'Bagaimana Perbandingan Harga dan Durasi Paket Outbound Pujon?',
+        paragraphs: [
+          'Perbandingan paket outbound Pujon berdasarkan harga dan durasi menunjukkan Fun Games paling ringkas, sedangkan Camping memberi pengalaman menginap paling lama. Berikut data yang tercantum pada halaman paket saat diakses 16 Desember 2026.',
+        ],
+        table: {
+          headers: ['Paket', 'Harga', 'Durasi', 'Kapasitas'],
+          rows: [
+            ['Fun Games', 'Rp125.000 per peserta', '2-3 jam', '20-500 peserta'],
+            ['Outbound Pelajar', 'Rp135.000 per peserta', '3-4 jam', '25-400 peserta'],
+            ['Family Gathering', 'Rp150.000 per peserta', '3-5 jam', '20-200 peserta'],
+            ['Team Building', 'Rp175.000 per peserta', '3-4 jam', '20-300 peserta'],
+            ['Gathering Perusahaan', 'Rp200.000 per peserta', '4-6 jam', '30-500 peserta'],
+            ['Camping dan Api Unggun', 'Rp350.000 per peserta', '1 malam, 2 hari', '20-150 peserta'],
+          ],
+        },
+        image: {
+          src: '/images/paket/fun-games.webp',
+          alt: 'Rombongan membandingkan paket outbound Pujon sebelum booking kegiatan',
+        },
+      },
+      {
+        heading: 'Apa Perbedaan Fun Games dan Team Building?',
+        paragraphs: [
+          'Perbedaan Fun Games dan Team Building adalah Fun Games fokus pada ice breaking santai (2-3 jam, Rp125.000/peserta), sedangkan Team Building fokus pada kolaborasi, komunikasi, strategi, dan kepemimpinan (3-4 jam, Rp175.000/peserta) dengan sesi refleksi.',
+        ],
+      },
+      {
+        heading: 'Apa Perbedaan Team Building dan Gathering Perusahaan?',
+        paragraphs: [
+          'Team Building berdurasi 3-4 jam untuk 20-300 peserta dengan fokus kolaborasi, sedangkan Gathering Perusahaan berdurasi 4-6 jam untuk 30-500 peserta (Rp200.000/peserta) sehingga lebih leluasa untuk sambutan, makan bersama, hiburan, dan outing skala besar.',
+        ],
+        bacaJuga: {
+          label: 'Paket Outbound Pujon Sesuai Jumlah Peserta 20 sampai 500 Orang',
+          href: '/blog/paket-outbound-pujon-sesuai-jumlah-peserta',
+        },
+      },
+      {
+        heading: 'Apa Perbedaan Outbound Pelajar dan Family Gathering?',
+        paragraphs: [
+          'Outbound Pelajar (Rp135.000, 3-4 jam, 25-400 peserta) terstruktur untuk karakter siswa dan mahasiswa, sedangkan Family Gathering (Rp150.000, 3-5 jam, 20-200 peserta) dirancang dengan tempo lebih santai dan inklusif bagi keluarga lintas usia.',
+        ],
+      },
+      {
+        heading: 'Kapan Camping Lebih Tepat daripada Paket Setengah Hari?',
+        paragraphs: [
+          'Camping dan Api Unggun (Rp350.000, 2 hari 1 malam, 20-150 peserta) lebih tepat apabila rombongan ingin malam keakraban, makrab, atau refleksi mendalam—namun menuntut persiapan perlengkapan tidur, pakaian hangat, izin, dan rencana cuaca.',
+        ],
+      },
+      {
+        heading: 'Paket Mana yang Paling Cocok Berdasarkan Tujuan Acara?',
+        paragraphs: [
+          'Gunakan panduan singkat berikut untuk menyaring pilihan:',
+        ],
+        bullets: [
+          'Tujuan mencairkan suasana: Fun Games.',
+          'Tujuan karakter siswa dan mahasiswa: Outbound Pelajar.',
+          'Tujuan kebersamaan keluarga: Family Gathering.',
+          'Tujuan komunikasi dan kepemimpinan tim: Team Building.',
+          'Tujuan outing perusahaan lengkap: Gathering Perusahaan.',
+          'Tujuan makrab dan kebersamaan menginap: Camping dan Api Unggun.',
+        ],
+        bacaJuga: {
+          label: 'Panduan lengkap Cara Memilih Paket Outbound Pujon yang Tepat',
+          href: '/blog/cara-memilih-paket-outbound-pujon',
+        },
+      },
+      {
+        heading: 'Bagaimana Cara Meminta Rekomendasi Paket via WhatsApp?',
+        paragraphs: [
+          'Cara meminta rekomendasi paket outbound via WhatsApp adalah mengirim tujuan acara, jumlah peserta, tanggal, durasi, dan budget per orang:',
+        ],
+        waTemplate:
+          'Halo admin Outbound Pujon, kami berencana mengadakan outbound pada [tanggal] untuk [jumlah] peserta. Tujuan kegiatan kami adalah [tujuan acara] dengan budget sekitar [budget] per peserta.\nMohon rekomendasi paket yang paling sesuai, harga final, fasilitas termasuk, contoh rundown, dan ketentuan booking. Terima kasih.',
+      },
+      {
+        heading: 'Kesimpulan',
+        paragraphs: [
+          'Perbandingan paket outbound Pujon membantu panitia melihat perbedaan harga, durasi, kapasitas, dan fokus kegiatan secara jelas. Setelah pilihan mengerucut, minta penawaran tertulis melalui WhatsApp resmi Outbound Pujon.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'paket-outbound-pujon-sesuai-jumlah-peserta',
+    title: 'Paket Outbound Pujon Sesuai Jumlah Peserta Rombongan',
+    metaTitle: 'Paket Outbound Pujon Sesuai Jumlah Peserta Rombongan',
+    metaDescription:
+      'Paket outbound Pujon sesuai jumlah peserta dari 20 sampai 500 orang. Cek kapasitas Fun Games, Team Building, dan Gathering, lalu booking via WhatsApp.',
+    keywords: 'paket outbound pujon sesuai jumlah peserta kapasitas rombongan besar kecil fasilitator',
+    category: 'Panduan Event',
+    publishedAt: '19 Desember 2026',
+    publishedIso: '2026-12-19',
+    readTime: '7 menit baca',
+    author: 'Tim Outbound Pujon',
+    authorRole: 'Ditinjau oleh Tim Outbound Pujon',
+    image: '/images/paket/team-building.webp',
+    imageAlt: 'Rombongan besar mengikuti paket outbound Pujon sesuai jumlah peserta dengan pembagian kelompok',
+    excerpt:
+      'Paket outbound Pujon sesuai jumlah peserta tersedia untuk rombongan 20 sampai 500 orang, tergantung paket, durasi, dan fokus kegiatan.',
+    ringkasanInti: [
+      'Kapasitas tercantum paket outbound Pujon berkisar 20 sampai 500 peserta pada 16 Desember 2026.',
+      'Rombongan kecil fleksibel memilih hampir semua paket sesuai tujuan acara.',
+      'Rombongan di atas 200 peserta perlu memperhatikan batas Family Gathering dan Camping.',
+      'Rombongan besar membutuhkan pembagian kelompok, registrasi rapi, dan fasilitator cukup.',
+      'Jumlah peserta realistis membantu panitia menghitung budget dan memilih paket yang tepat.',
+    ],
+    sourceBasis: 'Halaman Paket Outbound Pujon yang diakses 16 Desember 2026.',
+    relatedPackageSlug: 'gathering-perusahaan',
+    relatedSlugs: [
+      'cara-memilih-paket-outbound-pujon',
+      'perbandingan-paket-outbound-pujon',
+      'kesalahan-memilih-paket-outbound',
+    ],
+    sections: [
+      {
+        paragraphs: [
+          'Paket outbound Pujon sesuai jumlah peserta tersedia untuk rombongan 20 sampai 500 orang, tergantung paket, durasi, dan fokus kegiatan.',
+        ],
+      },
+      {
+        heading: 'Berapa Kapasitas Setiap Paket Outbound Pujon?',
+        paragraphs: [
+          'Kapasitas paket outbound Pujon berkisar 20 sampai 500 peserta, dengan batas berbeda untuk Fun Games, Team Building, Gathering, pelajar, keluarga, dan camping.',
+        ],
+        table: {
+          headers: ['Paket', 'Kapasitas Tercantum', 'Durasi'],
+          rows: [
+            ['Fun Games', '20-500 peserta', '2-3 jam'],
+            ['Outbound Pelajar', '25-400 peserta', '3-4 jam'],
+            ['Family Gathering', '20-200 peserta', '3-5 jam'],
+            ['Team Building', '20-300 peserta', '3-4 jam'],
+            ['Gathering Perusahaan', '30-500 peserta', '4-6 jam'],
+            ['Camping dan Api Unggun', '20-150 peserta', '1 malam, 2 hari'],
+          ],
+        },
+        image: {
+          src: '/images/paket/gathering-perusahaan.webp',
+          alt: 'Fasilitator mengatur kapasitas outbound Pujon untuk rombongan perusahaan dan sekolah',
+        },
+      },
+      {
+        heading: 'Paket Apa yang Cocok untuk 20 sampai 50 Peserta?',
+        paragraphs: [
+          'Hampir semua paket tersedia untuk 20-50 peserta: Fun Games untuk ice breaking, Team Building untuk kolaborasi, Outbound Pelajar mulai 25 peserta, Family Gathering untuk keluarga, Camping untuk menginap, dan Gathering Perusahaan mulai 30 peserta. Keunggulan rombongan kecil adalah interaksi lebih personal.',
+        ],
+      },
+      {
+        heading: 'Paket Apa yang Cocok untuk 51 sampai 150 Peserta?',
+        paragraphs: [
+          'Semua pilihan paket tersedia pada kisaran 51-150 peserta (termasuk batas atas Camping 150 peserta). Pada jumlah ini, pembagian kelompok yang seimbang penting agar tidak ada peserta yang pasif.',
+        ],
+      },
+      {
+        heading: 'Paket Apa yang Cocok untuk 151 sampai 300 Peserta?',
+        paragraphs: [
+          'Rombongan di atas 200 peserta lebih cocok memilih Fun Games, Outbound Pelajar, Team Building (maksimal 300 peserta), atau Gathering Perusahaan karena batas Family Gathering 200 peserta dan Camping 150 peserta.',
+        ],
+        bacaJuga: {
+          label: 'Perbandingan 6 Paket Outbound Pujon untuk Rombongan',
+          href: '/blog/perbandingan-paket-outbound-pujon',
+        },
+      },
+      {
+        heading: 'Paket Apa yang Cocok untuk 301 sampai 500 Peserta?',
+        paragraphs: [
+          'Pilihan untuk 301-500 peserta adalah Fun Games dan Gathering Perusahaan (serta Outbound Pelajar hingga 400 peserta). Rombongan sangat besar membutuhkan kesiapan logistik, sound system yang menjangkau seluruh area, serta jadwal registrasi dan perpindahan permainan yang efisien.',
+        ],
+      },
+      {
+        heading: 'Bagaimana Mengatur Kelompok dan Fasilitator Rombongan Besar?',
+        paragraphs: [
+          'Kelompok outbound rombongan besar diatur dengan membagi peserta sebelum hari acara, mencampur divisi atau kelas, memberi penanda kelompok dan penanggung jawab, serta memastikan jumlah fasilitator cukup agar rundown berjalan tepat waktu.',
+        ],
+      },
+      {
+        heading: 'Bagaimana Jika Jumlah Peserta Berubah Mendekati Hari Acara?',
+        paragraphs: [
+          'Segera sampaikan perubahan jumlah peserta kepada penyedia karena memengaruhi rasio fasilitator, konsumsi, dan total biaya. Gunakan estimasi jumlah realistis sejak awal dan tanyakan batas waktu perubahan peserta sebelum pembayaran.',
+        ],
+        bacaJuga: {
+          label: 'Hindari jebakan umum di artikel Kesalahan Memilih Paket Outbound',
+          href: '/blog/kesalahan-memilih-paket-outbound',
+        },
+      },
+      {
+        heading: 'Bagaimana Cara Booking Berdasarkan Jumlah Peserta?',
+        paragraphs: [
+          'Cara booking outbound berdasarkan jumlah peserta adalah mengirim jumlah rombongan, tujuan acara, tanggal, durasi, dan budget melalui WhatsApp:',
+        ],
+        waTemplate:
+          'Halo admin Outbound Pujon, kami berencana mengadakan outbound pada [tanggal] untuk [jumlah] peserta. Tujuan kegiatan kami adalah [tujuan acara] dengan durasi sekitar [durasi] dan budget [budget] per peserta.\nMohon rekomendasi paket yang sesuai kapasitas, harga final, fasilitas termasuk, jumlah fasilitator, dan ketentuan booking. Terima kasih.',
+      },
+      {
+        heading: 'Kesimpulan',
+        paragraphs: [
+          'Paket outbound Pujon sesuai jumlah peserta membantu panitia menghindari salah kapasitas dan rundown yang tidak efisien. Setelah jumlah peserta realistis ditentukan, minta rekomendasi dan penawaran tertulis melalui WhatsApp resmi Outbound Pujon.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'kesalahan-memilih-paket-outbound',
+    title: 'Kesalahan Memilih Paket Outbound yang Sering Terjadi',
+    metaTitle: 'Kesalahan Memilih Paket Outbound yang Sering Terjadi',
+    metaDescription:
+      'Kesalahan memilih paket outbound yang sering terjadi dan cara menghindarinya. Cek tujuan, peserta, durasi, budget, lalu booking via WhatsApp resmi sekarang.',
+    keywords: 'kesalahan memilih paket outbound tujuan budget durasi fasilitas fasilitator rundown pujon',
+    category: 'Tips Outbound',
+    publishedAt: '19 Desember 2026',
+    publishedIso: '2026-12-19',
+    readTime: '7 menit baca',
+    author: 'Tim Outbound Pujon',
+    authorRole: 'Ditinjau oleh Tim Outbound Pujon',
+    image: '/images/paket/family-gathering.webp',
+    imageAlt: 'Panitia menghindari kesalahan memilih paket outbound dengan memeriksa tujuan dan jumlah peserta',
+    excerpt:
+      'Kesalahan memilih paket outbound yang paling sering terjadi adalah tujuan tidak jelas, peserta tidak dipetakan, dan harga dibandingkan tanpa memeriksa fasilitas.',
+    ringkasanInti: [
+      'Paket termurah belum tentu paling hemat jika tujuan acara tidak tercapai.',
+      'Jumlah, usia, dan kondisi peserta menentukan durasi serta jenis permainan yang aman.',
+      'Fasilitas termasuk perlu diperiksa agar total budget tidak membengkak.',
+      'Rundown terlalu padat membuat peserta lelah dan refleksi sering hilang.',
+      'Pertanyaan tertulis melalui WhatsApp membantu panitia membandingkan paket secara adil.',
+    ],
+    sourceBasis: 'Halaman Paket Outbound Pujon yang diakses 16 Desember 2026 dan praktik umum perencanaan outbound.',
+    relatedPackageSlug: 'family-gathering',
+    relatedSlugs: [
+      'cara-memilih-paket-outbound-pujon',
+      'perbandingan-paket-outbound-pujon',
+      'paket-outbound-pujon-sesuai-jumlah-peserta',
+    ],
+    sections: [
+      {
+        paragraphs: [
+          'Kesalahan memilih paket outbound yang paling sering terjadi adalah tujuan tidak jelas, peserta tidak dipetakan, dan harga dibandingkan tanpa memeriksa fasilitas.',
+        ],
+      },
+      {
+        heading: 'Mengapa Salah Paket Membuat Outbound Kurang Berkesan?',
+        paragraphs: [
+          'Salah paket membuat outbound kurang berkesan karena kegiatan tidak menjawab kebutuhan peserta dan tujuan acara yang diharapkan panitia—seperti tim perusahaan yang butuh refleksi tapi hanya mendapat hiburan, atau keluarga yang kelelahan karena permainan terlalu fisik.',
+        ],
+        image: {
+          src: '/images/paket/fun-games.webp',
+          alt: 'Fasilitator memberi pengarahan agar rombongan tidak salah memilih paket outbound di Pujon',
+        },
+      },
+      {
+        heading: 'Kesalahan Pertama: Tujuan Acara Terlalu Umum',
+        paragraphs: [
+          'Tujuan seperti refreshing dan kekompakan masih perlu diperjelas menjadi fokus spesifik (komunikasi, kepemimpinan, karakter siswa, kebersamaan keluarga, atau perayaan) agar menjadi filter memilih paket yang tepat.',
+        ],
+      },
+      {
+        heading: 'Kesalahan Kedua: Profil Peserta Tidak Dipetakan',
+        paragraphs: [
+          'Usia, kondisi kesehatan, alergi, keterbatasan mobilitas, serta tingkat keakraban antar peserta perlu dipetakan agar intensitas permainan inklusif dan aman bagi seluruh anggota rombongan.',
+        ],
+      },
+      {
+        heading: 'Kesalahan Ketiga: Hanya Membandingkan Harga per Orang',
+        paragraphs: [
+          'Membandingkan harga outbound per orang tanpa memeriksa durasi (2-3 jam Fun Games Rp125.000 vs 3-4 jam Team Building Rp175.000 vs 4-6 jam Gathering Rp200.000) dan fasilitas termasuk seperti konsumsi, dokumentasi, atau sound system dapat membuat panitia salah menilai nilai paket.',
+        ],
+        bacaJuga: {
+          label: 'Cek Perbandingan 6 Paket Outbound Pujon secara Setara',
+          href: '/blog/perbandingan-paket-outbound-pujon',
+        },
+      },
+      {
+        heading: 'Kesalahan Keempat: Jumlah Peserta dan Kapasitas Diabaikan',
+        paragraphs: [
+          'Mengabaikan batas kapasitas minimum dan maksimum (misalnya Camping maksimal 150, Family Gathering maksimal 200, Team Building maksimal 300) dapat mengganggu kenyamanan acara dan rasio fasilitator.',
+        ],
+        bacaJuga: {
+          label: 'Panduan Paket Outbound Pujon Sesuai Jumlah Peserta 20-500 Orang',
+          href: '/blog/paket-outbound-pujon-sesuai-jumlah-peserta',
+        },
+      },
+      {
+        heading: 'Kesalahan Kelima: Durasi Tidak Sesuai Kondisi Rombongan',
+        paragraphs: [
+          'Durasi yang terlalu padat tanpa memperhitungkan waktu perjalanan, registrasi, istirahat, makan, dan refleksi membuat peserta kelelahan dan makna kegiatan berkurang.',
+        ],
+      },
+      {
+        heading: 'Kesalahan Keenam: Fasilitas dan Ketentuan Tidak Ditanyakan',
+        paragraphs: [
+          'Tidak menanyakan fasilitas termasuk, kebijakan cuaca, perubahan tanggal, pembatalan, uang muka, pelunasan, dan perubahan jumlah peserta berisiko menimbulkan biaya tambahan serta kesalahpahaman.',
+        ],
+      },
+      {
+        heading: 'Pertanyaan Apa yang Harus Diajukan Sebelum Booking?',
+        paragraphs: [
+          'Gunakan daftar pertanyaan berikut saat menghubungi penyedia:',
+        ],
+        bullets: [
+          'Paket apa yang paling sesuai dengan tujuan dan profil peserta kami?',
+          'Berapa harga final per peserta untuk tanggal dan jumlah rombongan kami?',
+          'Fasilitas apa saja yang sudah termasuk dalam harga?',
+          'Bagaimana contoh rundown dan durasi setiap sesi?',
+          'Berapa jumlah fasilitator yang disiapkan?',
+          'Bagaimana penyesuaian permainan untuk usia dan kondisi peserta?',
+          'Bagaimana kebijakan cuaca, perubahan tanggal, dan pembatalan?',
+          'Berapa uang muka dan kapan pelunasan dilakukan?',
+        ],
+      },
+      {
+        heading: 'Bagaimana Cara Booking agar Tidak Salah Paket?',
+        paragraphs: [
+          'Cara booking outbound agar tidak salah paket adalah mengirim tujuan acara, profil peserta, jumlah rombongan, tanggal, durasi, dan budget melalui WhatsApp:',
+        ],
+        waTemplate:
+          'Halo admin Outbound Pujon, kami berencana mengadakan outbound pada [tanggal] untuk [jumlah] peserta dengan profil [perusahaan, sekolah, kampus, atau keluarga].\nTujuan kegiatan kami adalah [tujuan acara] dengan budget sekitar [budget] per peserta. Mohon rekomendasi paket yang tepat, harga final, fasilitas termasuk, contoh rundown, jumlah fasilitator, dan ketentuan booking. Terima kasih.',
+      },
+      {
+        heading: 'Kesimpulan',
+        paragraphs: [
+          'Kesalahan memilih paket outbound dapat dihindari dengan memperjelas tujuan, memetakan peserta, memeriksa kapasitas, membandingkan total nilai, dan menanyakan fasilitas sejak awal melalui WhatsApp resmi Outbound Pujon.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'paket-outbound-pujon-untuk-sekolah',
     title: 'Paket Outbound Pujon untuk Sekolah dan Kampus',
     metaTitle: 'Paket Outbound Pujon untuk Sekolah dan Kampus',
